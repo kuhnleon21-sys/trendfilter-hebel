@@ -33,14 +33,15 @@ Gehandelt wird am nächsten Handelstag.
 |---|---|
 | `berichte/Trendfilter_Hebel_Analyse.pdf` | Erster Bericht: 2x/3x/4x vor Steuern (in der Trading-Gruppe geteilt) |
 | `berichte/Trendfilter_Hebel_nach_Steuern.pdf` | Zweiter Bericht: alles nach deutscher Besteuerung |
+| `berichte/Trendfilter_vs_David_Vergleich.pdf` | Dritter Bericht: unser Ansatz gegenüber Davids Ideen (DD-Stopp, Vol-Targeting) |
 | `code/daily_test.py` | Grundgerüst: Daten laden, Monatsenden, einfache Tagesstrategien (Trendfilter, Donchian, Dual Momentum) |
 | `code/leverage_test.py` | Erster Hebel-Test 1x–5x (Konsolenausgabe) |
 | `code/report_data.py` | Alle Kennzahlen für den ersten Bericht → `code/report/*.json` |
 | `code/tax_test.py` | Steuermodell (Abgeltungsteuer, Teilfreistellung, Verlusttopf, Vorabpauschale) → `code/report/tax_*.json` |
-| `code/risk_overlay_test.py` | DD-Stopp und Vol-Targeting, vor und nach Steuer → `code/report/overlay.json` |
-| `code/make_pdf.py`, `code/make_tax_pdf.py` | Erzeugen die Berichte als HTML |
+| `code/risk_overlay_test.py` | DD-Stopp und Vol-Targeting (bis 2x, bis 3x, ohne Hebel wie Davids Grundidee), vor und nach Steuer → `code/report/overlay.json` |
+| `code/make_pdf.py`, `code/make_tax_pdf.py`, `code/make_david_pdf.py` | Erzeugen die Berichte als HTML |
 | `code/render_pdf.js` | Wandelt HTML in PDF um (Playwright) |
-| `code/alles_neu_berechnen.sh` | Rechnet alles neu und legt beide PDFs in `berichte/` |
+| `code/alles_neu_berechnen.sh` | Rechnet alles neu und legt alle PDFs in `berichte/` |
 | `code/data/` | Tageskurse von Yahoo Finance (SPY, QQQ u. a., ^IRX für Zinsen) |
 
 ## Neu berechnen

@@ -14,6 +14,10 @@ Variants
            i.e. weight in the 2x ETF = exposure / 2. Rebalanced on the last trading day of the week if the
            weight is off by more than 0.125 (0.25 exposure); trend changes are traded at once.
   vt_nof : vt without the trend filter.
+  vt1    : David's basic idea, simplified (not his model): 1x ETF only, no trend filter, no leverage,
+           exposure = min(1, 15 % / realized 20-day vol), same weekly rebalancing. Taxed like the 1x ETF (30 % free).
+  vt3    : vt with a 3x ETF (fee 0.95 %) and a higher target: exposure = min(3, 35 % / vol), trend filter on.
+           Tests the argument "better Sharpe -> take more leverage for more return at the same risk".
 Tax: 26.375 %, average cost basis on partial sales, loss pot, interest taxed yearly, Vorabpauschale on
 the ETF value at the start of the year (Basiszins as in tax_test.py), final liquidation.
 """
@@ -22,7 +26,7 @@ from daily_test import P, month_ends
 from tax_test import BASIS, TAX, days_of
 import report_data as rd
 
-FEE = {1: 0.0010, 2: 0.0090}
+FEE = {1: 0.0010, 2: 0.0090, 3: 0.0095}
 COST = 0.001
 SPREAD = 0.004
 
@@ -50,14 +54,15 @@ def signals(sym, days, variant):
                 stopped = False
             target[i] = 1.0 if (trend and not stopped) else 0.0
         else:
-            use_trend = variant == "vt"
+            use_trend = variant in ("vt", "vt3")
+            cap, tv = {"vt1": (1.0, 0.15), "vt3": (3.0, 0.35)}.get(variant, (2.0, 0.25))
             if i >= 20:
                 m = sum(rets[i - 19:i + 1]) / 20
                 vol = math.sqrt(sum((x - m) ** 2 for x in rets[i - 19:i + 1]) / 19 * 252)
             else:
                 vol = 0.18
-            e = min(2.0, 0.25 / max(vol, 1e-6))
-            w = e / 2 if (trend or not use_trend) else 0.0
+            e = min(cap, tv / max(vol, 1e-6))
+            w = e / cap if (trend or not use_trend) else 0.0
             target[i] = (w, days[i] in week_end, (trend if use_trend else True))
     return target
 
@@ -154,7 +159,8 @@ def stats(days, path, expo, trades):
 
 
 VARS = [("1x Kaufen & Halten", 1, "hold", 0.3), ("2x Filter (Basis)", 2, "base", 0.0), ("2x Filter + DD-Stopp", 2, "ddstop", 0.0),
-        ("Vol-Targeting + Filter", 2, "vt", 0.0), ("Vol-Targeting ohne Filter", 2, "vt_nof", 0.0)]
+        ("Vol-Targeting + Filter", 2, "vt", 0.0), ("Vol-Targeting ohne Filter", 2, "vt_nof", 0.0),
+        ("Vol-Targeting ohne Hebel (David-Idee)", 1, "vt1", 0.3), ("Vol-Targeting + Filter bis 3x", 3, "vt3", 0.0)]
 
 if __name__ == "__main__":
     out = dict(main=[], oos=[], crises=[], curve=[], roll=[])
