@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "SBUX",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-12-14",
+  "status": "triggered",
+  "time": "2:35 PM",
+  "bar_start": "14:30",
+  "bar_index": 60,
+  "price": 104.09,
+  "level": 104.04,
+  "interval": "5m",
+  "opening_range": {
+    "high": 104.04,
+    "low": 102.82,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-12-14T19:37:27Z",
+  "reason": "the 14:30 bar closed above the range high"
+}

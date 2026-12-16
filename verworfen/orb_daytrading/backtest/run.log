@@ -1,0 +1,23 @@
+test days 39 (2026-10-19 .. 2026-12-11), candidate evaluations 958, to run 958
+  time machine 50 / 958
+  time machine 100 / 958
+  time machine 150 / 958
+  time machine 200 / 958
+  time machine 250 / 958
+  time machine 300 / 958
+  time machine 350 / 958
+  time machine 400 / 958
+  time machine 450 / 958
+  time machine 500 / 958
+  time machine 550 / 958
+  time machine 600 / 958
+  time machine 650 / 958
+  time machine 700 / 958
+  time machine 750 / 958
+  time machine 800 / 958
+  time machine 850 / 958
+  time machine 900 / 958
+  time machine 950 / 958
+SPY buy&hold -8.06%
+FILTER   trades   0  wins   0  P&L    +0.00  avgR None  T/S/F 0/0/0  maxDD 0.00  end 5000.00  days 0  rejected 958
+NOFILTER trades 109  wins  34  P&L  -746.38  avgR -0.319  T/S/F 7/53/49  maxDD 759.59  end 4253.62  days 39  rejected 0
