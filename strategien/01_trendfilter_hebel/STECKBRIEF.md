@@ -9,13 +9,19 @@
 | **Handel** | ca. 1–2 Wechsel pro Jahr (mit DD-Stopp tägliche Prüfung nötig) |
 | **Begonnen** | Dezember 2026 |
 
-## Worum es geht
+## Regeln auf einen Blick
 
-Gesucht: eine Strategie, die mehr bringt als einfach einen Index-ETF zu kaufen und zu halten.
+| | Regel |
+|---|---|
+| **Prüfen** | Am letzten Handelstag jedes Monats: Liegt der Index über seinem 200-Tage-Durchschnitt? |
+| **Kaufen** | Ja → 2x-gehebelten ETF auf den Index halten |
+| **Verkaufen** | Nein → verkaufen, Geld verzinst parken |
+| **Notausstieg (optional, DD-Stopp)** | Täglich: Liegt der Index 12 % oder mehr unter seinem Hoch der letzten 3 Monate → sofort verkaufen. Wieder rein erst am nächsten Monatsende, wenn der Trend stimmt |
+| **Handel** | Am nächsten Handelstag nach dem Signal |
 
-**Regel:** Am letzten Handelstag jedes Monats prüfen, ob der Index (S&P 500 oder Nasdaq 100) über seinem
-200-Tage-Durchschnitt liegt. Ja → 2x-gehebelten ETF halten. Nein → verkaufen und Geld verzinst parken.
-Gehandelt wird am nächsten Handelstag.
+Wie getestet wurde und wann ein Test als bestanden gilt: [`TESTREGELN.md`](../../TESTREGELN.md)
+
+**Ziel:** mehr Rendite als einfach einen Index-ETF zu kaufen und zu halten.
 
 ## Ergebnisse (S&P 500, 1993–2026, Start 10.000)
 

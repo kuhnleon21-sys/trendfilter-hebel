@@ -1,40 +1,44 @@
 # Trading-Strategien
 
-Meine Suche nach Strategien, die nach Kosten und deutschen Steuern mehr bringen als einfaches Kaufen und Halten.
-Jede Strategie hat einen eigenen Ordner mit Steckbrief, Code und Berichten.
+Meine Suche nach Strategien, die nach Kosten und deutschen Steuern **mehr bringen als einfaches Kaufen und Halten**.
 
-## Übersicht
+## 🧭 Schnellzugriff
 
-| Nr. | Strategie | Markt | Status | Rendite p.a. nach Steuer | Vergleich (halten) | Größter Einbruch | Fazit |
+| Was suchst du? | Hier klicken |
+|---|---|
+| 📏 **Testregeln** (wie getestet wird, wann ein Test bestanden ist) | [TESTREGELN.md](TESTREGELN.md) |
+| 📊 **Strategie 01: Trendfilter mit Hebel** (Regeln, Ergebnisse) | [Steckbrief](strategien/01_trendfilter_hebel/STECKBRIEF.md) |
+| 📄 Bericht 1: Analyse 2x/3x/4x (vor Steuern) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_Analyse.pdf) |
+| 📄 Bericht 2: Alles nach deutschen Steuern | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_nach_Steuern.pdf) |
+| 📄 Bericht 3: Mein Ansatz und Davids Ideen im Vergleich | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_vs_David_Vergleich.pdf) |
+| ❌ Was nicht funktioniert hat und warum | [Verworfen](verworfen/LIESMICH.md) |
+| 🧰 Gemeinsame Daten, Steuermodell, Vorlage für neue Strategien | [Gemeinsam](gemeinsam/LIESMICH.md) |
+
+## 📋 Alle Strategien
+
+| Nr. | Strategie | Markt | Status | Rendite p.a. nach Steuer | Kaufen & Halten | Größter Einbruch | Fazit |
 |---|---|---|---|---|---|---|---|
 | [01](strategien/01_trendfilter_hebel/STECKBRIEF.md) | Trendfilter 2x (+ DD-Stopp) | S&P 500 | 🔬 Backtest fertig | 11,4 % (11,6 % mit Stopp) | 9,5 % | −53 % | Mehr Rendite, aber hohes Risiko und abhängig von großen Crashs |
-| – | [ORB-Daytrading](verworfen/LIESMICH.md) | US-Aktien | ❌ verworfen | – | – | – | Kosten fressen den Vorteil auf |
-| – | [VWAP intraday](verworfen/LIESMICH.md) | Nasdaq 100 | ❌ verworfen | – | – | – | Kein Gewinn nach Kosten |
-| – | Donchian / Dual Momentum | 9 ETFs | ❌ verworfen | 3,0 % / 6,4 % (vor Steuer) | 10,6 % | – | Deutlich unter Kaufen und Halten (Test in `01/code/daily_test.py`) |
+| – | ORB-Daytrading | US-Aktien | ❌ verworfen | – | – | – | Kosten fressen den Vorteil auf |
+| – | VWAP intraday | Nasdaq 100 | ❌ verworfen | – | – | – | Kein Gewinn nach Kosten |
+| – | Donchian / Dual Momentum | 9 ETFs | ❌ verworfen | 3,0 % / 6,4 % (vor Steuer) | 10,6 % | – | Deutlich unter Kaufen und Halten |
 
 **Status:** 💡 Idee → 🔬 Backtest → 🟡 Papierhandel → 🟢 Live mit kleinem Geld → ❌ verworfen
 
-## Testregeln (gelten für jede Strategie)
+## 📏 Testregeln in Kurzform
 
-1. Die Regeln werden **vor** dem Test festgelegt und danach nicht mehr nachgebessert.
-2. Gerechnet wird **mit Kosten und deutschen Steuern** (Steuermodell passend zum Markt, siehe `gemeinsam/steuer/`).
-3. Verglichen wird mit **Kaufen und Halten im selben Markt** (Index-ETF, die Aktie, Bitcoin …).
-4. Immer ein Test auf den **letzten Jahren**, die beim Entwickeln nicht benutzt wurden (z. B. 80/20).
-5. Jede Strategie bekommt einen **Steckbrief** (Vorlage: `gemeinsam/vorlage_steckbrief.md`).
-6. Eine Strategie kommt nur eine Stufe weiter, wenn sie den Test besteht.
+Regeln vorher festlegen · kein Blick in die Zukunft · mit Kosten und deutschen Steuern · Vergleich mit Kaufen und Halten
+im selben Markt · letzte Jahre getrennt testen · Crashs einzeln anschauen · Steckbrief schreiben.
+**Alle Details und die Bestanden-Kriterien: [TESTREGELN.md](TESTREGELN.md)**
 
-## Ordner
+## 🗂️ Ordner
 
-| Pfad | Inhalt |
+| Ordner | Inhalt |
 |---|---|
-| `strategien/` | Eine Strategie pro Ordner, durchnummeriert (`01_…`, `02_…`) |
-| `gemeinsam/` | Von allen Strategien genutzt: Kursdaten, Steuermodelle, PDF-Vorlage ([Erklärung](gemeinsam/LIESMICH.md)) |
-| `verworfen/` | Getestete Ideen, die nicht funktioniert haben, mit Begründung |
+| `strategien/` | Eine Strategie pro Ordner (`01_…`, `02_…`), darin `STECKBRIEF.md`, `berichte/` (PDFs) und `code/` |
+| `gemeinsam/` | Von allen Strategien genutzt: Kursdaten, Steuermodelle, PDF-Vorlage |
+| `verworfen/` | Getestete Ideen, die nicht funktioniert haben |
 
-## Neue Strategie anlegen
-
-1. Ordner `strategien/NN_name/` mit `STECKBRIEF.md` (aus der Vorlage), `code/` und `berichte/` anlegen.
-2. Zeile in die Übersicht oben eintragen (Status 💡).
-3. Testregeln befolgen, Ergebnis und Status hier nachtragen.
+**Neue Strategie:** Ordner `strategien/NN_name/` anlegen, Steckbrief aus der Vorlage, Zeile oben eintragen.
 
 Keine Anlage- oder Steuerberatung. Backtests zeigen die Vergangenheit, nicht die Zukunft.
