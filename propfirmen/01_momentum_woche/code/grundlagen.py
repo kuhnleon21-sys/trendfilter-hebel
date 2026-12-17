@@ -1,6 +1,6 @@
 """Grundlagen für Prop 01: Kursdaten, Signale der Strategie und die Tag-für-Tag-Simulation.
 
-Die Strategie stammt aus einem Notebook eines Kollegen (weekly_mom_4.ipynb). Die Signale sind hier genau
+Die Strategie stammt aus einer ersten Version als Jupyter-Notebook. Die Signale sind hier genau
 nachgebaut, nur die Simulation folgt den Testregeln des Repos (TESTREGELN.md):
 
   Jede Woche (Montag):

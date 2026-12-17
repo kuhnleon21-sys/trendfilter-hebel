@@ -7,7 +7,7 @@
 | **Vergleichsmaßstab** | Kaufen und Halten: alle 22 Aktien gleich gewichtet; zusätzlich SPY |
 | **Steuermodell** | Prop: keins pro Trade · Eigenes Depot: 26,375 % mit Aktien-Verlusttopf (eigene Rechnung, da wöchentlich gehandelt); SPY über `gemeinsam/steuer/aktien_etf.py` |
 | **Handel** | Jede Woche: Kauf Montag, Verkauf Freitag |
-| **Begonnen** | Dezember 2026, nach dem Notebook `weekly_mom_4.ipynb` eines Kollegen |
+| **Begonnen** | Dezember 2026, nach einer ersten Version als Jupyter-Notebook |
 
 ## Idee in einem Satz
 
