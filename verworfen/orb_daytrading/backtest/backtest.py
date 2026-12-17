@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Walk-forward backtest of the paper bot (bot/bot.py) on Yahoo's last 60 days of 5-minute bars.
+"""VERWORFEN – Backtest des ORB-Bots über die letzten 60 Handelstage (5-Minuten-Kurse).
+
+Ergebnis: −15 %, im Schnitt −0,32 R pro Trade; mit Monte-Carlo-Filter gar keine Trades (siehe verworfen/LIESMICH.md).
+Kursdaten (backtest/data/) sind nicht im Repo.
+
+Originalbeschreibung:
+Walk-forward backtest of the paper bot (bot/bot.py) on Yahoo's last 60 days of 5-minute bars.
 
 Same rules as the live bot. For every test day the time machine only sees bars up to the
 entry bar (it is called with now = the entry bar's close), so nothing from the future leaks in.

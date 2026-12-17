@@ -4,10 +4,10 @@ Damit jede Strategie mit denselben Daten, Steuern und demselben Berichtsstil ger
 
 | Pfad | Inhalt |
 |---|---|
-| `pfade.py` | Zentrale Pfade. In einem Strategie-Skript unter `strategien/NN_name/code/`: `sys.path.insert(0, "../../../gemeinsam")` bzw. wie in `01_trendfilter_hebel/code/daily_test.py`, dann `import pfade` |
+| `pfade.py` | Zentrale Pfade. In einem Strategie-Skript unter `strategien/NN_name/code/`: `sys.path.insert(0, "../../../gemeinsam")` bzw. wie in `01_trendfilter_hebel/code/grundlagen.py`, dann `import pfade` |
 | `daten/indizes/` | Tageskurse von Yahoo Finance: SPY, QQQ, EFA, EEM, TLT, IEF, GLD, DBC, VNQ, ^IRX (Geldmarktzins) |
 | `daten/aktien/`, `daten/krypto/` | Noch leer, für künftige Strategien |
-| `steuer/aktien_etf.py` | Steuersätze und Basiszins für Aktien, ETFs und ETPs |
+| `steuer/aktien_etf.py` | Deutsches Steuermodell für Aktien, ETFs und ETPs: Steuersatz, Basiszins und `depot_nach_steuern()` |
 | `bericht/stil.css` | Gemeinsames Aussehen der PDF-Berichte |
 | `bericht/render_pdf.js` | Wandelt einen HTML-Bericht in ein PDF um: `node render_pdf.js bericht.html bericht.pdf` |
 | `vorlage_steckbrief.md` | Vorlage für den Steckbrief einer neuen Strategie |

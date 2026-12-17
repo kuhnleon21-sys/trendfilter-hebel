@@ -28,7 +28,7 @@ und man sich nicht selbst etwas vormacht.
 | Geld in Cash | Bekommt den Geldmarktzins (US-T-Bills, ^IRX) |
 | Steuern (Aktien/ETFs) | 26,375 % Abgeltungsteuer + Soli, ohne Kirchensteuer, Verlusttopf, Vorabpauschale, Teilfreistellung 30 % nur für normale Aktien-ETFs, am Ende wird alles verkauft und versteuert |
 
-Ausnahme: Der allererste Vergleich verschiedener Ideen (`strategien/01_trendfilter_hebel/code/daily_test.py`) lief einfacher: 0,05 % Kosten pro Seite, kein Zins auf Cash, ohne Steuern.
+Ausnahme: Der allererste Vergleich verschiedener Ideen (`strategien/01_trendfilter_hebel/code/schritt1_ideen_vergleich.py`) lief einfacher: 0,05 % Kosten pro Seite, kein Zins auf Cash, ohne Steuern.
 
 ## 3. Wann gilt ein Test als bestanden?
 

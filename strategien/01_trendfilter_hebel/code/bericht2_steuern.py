@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
-"""Readable PDF report (German): the trend filter + leverage strategy after German taxes."""
+"""BERICHT 2 – „Trendfilter mit Hebel nach Steuern“: Was nach deutschen Steuern übrig bleibt.
+
+Liest die Zahlen aus Schritt 4 (report/tax_*.json) und schreibt report/Trendfilter_Hebel_nach_Steuern.html.
+Daraus macht render_pdf.js das PDF in ../berichte/.
+
+Aufbau dieser Datei:
+  1. Zahlen laden, Namen und Farben der Varianten, Helfer zum Formatieren (pct, pp, eur)
+  2. Diagramme und Tabellen (main_table, bars, curve, roll_chart, oos_table, allow_table, mix_table)
+  3. Der Berichtstext als großer HTML-Block (doc = f"""...""")
+
+Aufruf:  python3 bericht2_steuern.py
+"""
 import json, math, datetime as dt, html, statistics as st
 
 T = {k: json.load(open("report/tax_%s.json" % k))["rows"] for k in ("main", "mix", "allow", "oos", "roll", "curve")}
 import os, sys
+# Ordner gemeinsam/ einbinden: dort liegen das Aussehen (stil.css) und das PDF-Werkzeug
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "gemeinsam"))
 import pfade
 css = "\n" + open(pfade.STIL_CSS).read()

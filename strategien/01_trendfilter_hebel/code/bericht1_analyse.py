@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
-"""Builds the readable PDF report (German) from report/*.json."""
+"""BERICHT 1 – „Trendfilter mit Hebel“: Analyse von 2x, 3x und 4x vor Steuern.
+
+Liest die Zahlen aus Schritt 3 (report/kpi.json, mc.json, equity.json, years.json, crises.json, oos.json, sens.json)
+und schreibt report/Trendfilter_Hebel_Analyse.html. Daraus macht render_pdf.js das PDF in ../berichte/.
+
+Aufbau dieser Datei:
+  1. Zahlen laden und kleine Helfer (k, mc, pct, usd) zum Nachschlagen und Formatieren
+  2. Diagramme und Tabellen als HTML/SVG (line_chart, kpi_table, crisis_table, year_heat, mc_table …)
+  3. Der Berichtstext als großer HTML-Block (doc = f"""...""") – hier steht, was im PDF zu lesen ist
+
+Aufruf:  python3 bericht1_analyse.py
+"""
 import json, math, datetime as dt, html
 import os, sys
+# Ordner gemeinsam/ einbinden: dort liegen das Aussehen (stil.css) und das PDF-Werkzeug
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "gemeinsam"))
 import pfade
 css = "\n" + open(pfade.STIL_CSS).read()

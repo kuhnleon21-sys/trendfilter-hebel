@@ -11,6 +11,7 @@ Meine Suche nach Strategien, die nach Kosten und deutschen Steuern **mehr bringe
 | 📄 Bericht 1: Analyse 2x/3x/4x (vor Steuern) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_Analyse.pdf) |
 | 📄 Bericht 2: Alles nach deutschen Steuern | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_nach_Steuern.pdf) |
 | 📄 Bericht 3: Mein Ansatz und Davids Ideen im Vergleich | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_vs_David_Vergleich.pdf) |
+| 💻 **Code verstehen** (welche Datei was macht, in welcher Reihenfolge) | [Wegweiser](strategien/01_trendfilter_hebel/code/LIESMICH.md) |
 | ❌ Was nicht funktioniert hat und warum | [Verworfen](verworfen/LIESMICH.md) |
 | 🧰 Gemeinsame Daten, Steuermodell, Vorlage für neue Strategien | [Gemeinsam](gemeinsam/LIESMICH.md) |
 

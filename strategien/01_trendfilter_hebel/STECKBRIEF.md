@@ -48,12 +48,14 @@ Wie getestet wurde und wann ein Test als bestanden gilt: [`TESTREGELN.md`](../..
 | `berichte/Trendfilter_Hebel_Analyse.pdf` | Erster Bericht: 2x/3x/4x vor Steuern (in der Trading-Gruppe geteilt) |
 | `berichte/Trendfilter_Hebel_nach_Steuern.pdf` | Zweiter Bericht: alles nach deutscher Besteuerung |
 | `berichte/Trendfilter_vs_David_Vergleich.pdf` | Dritter Bericht: mein Ansatz gegenüber Davids Ideen (DD-Stopp, Vol-Targeting) |
-| `code/daily_test.py` | Grundgerüst: Daten laden, Monatsenden, einfache Tagesstrategien (Trendfilter, Donchian, Dual Momentum) |
-| `code/leverage_test.py` | Erster Hebel-Test 1x–5x (Konsolenausgabe) |
-| `code/report_data.py` | Alle Kennzahlen für den ersten Bericht → `code/report/*.json` |
-| `code/tax_test.py` | Steuermodell (Abgeltungsteuer, Teilfreistellung, Verlusttopf, Vorabpauschale) → `code/report/tax_*.json` |
-| `code/risk_overlay_test.py` | DD-Stopp und Vol-Targeting (bis 2x, bis 3x, ohne Hebel wie Davids Grundidee), vor und nach Steuer → `code/report/overlay.json` |
-| `code/make_pdf.py`, `code/make_tax_pdf.py`, `code/make_david_pdf.py` | Erzeugen die Berichte als HTML |
+| `code/LIESMICH.md` | **Wegweiser durch den Code**: welche Datei was macht, in welcher Reihenfolge |
+| `code/grundlagen.py` | Kursdaten, Zinsen, Monatsenden, Krisen für alle Schritte |
+| `code/schritt1_ideen_vergleich.py` | Erster Vergleich: Trendfilter, Donchian, Dual Momentum |
+| `code/schritt2_hebel_1x_bis_5x.py` | Erster Hebel-Test 1x–5x (Konsolenausgabe) |
+| `code/schritt3_kennzahlen.py` | Alle Kennzahlen für Bericht 1 → `code/report/*.json` |
+| `code/schritt4_steuern.py` | Nach deutschen Steuern → `code/report/tax_*.json` |
+| `code/schritt5_risikobremsen.py` | DD-Stopp und Vol-Targeting (bis 2x, bis 3x, ohne Hebel wie Davids Grundidee) → `code/report/overlay.json` |
+| `code/bericht1_analyse.py`, `code/bericht2_steuern.py`, `code/bericht3_vergleich_david.py` | Erzeugen die Berichte |
 | `code/alles_neu_berechnen.sh` | Rechnet alles neu und legt alle PDFs in `berichte/` |
 | `../../gemeinsam/daten/indizes/` | Tageskurse von Yahoo Finance (SPY, QQQ u. a., ^IRX für Zinsen), gemeinsam genutzt |
 

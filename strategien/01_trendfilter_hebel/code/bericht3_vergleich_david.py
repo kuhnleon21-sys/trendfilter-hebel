@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
-"""Readable PDF (German): our trend filter + leverage approach compared with David's ideas (DD filter, vol targeting).
-Reads report/overlay.json (from risk_overlay_test.py). Writes report/Ansatz_vs_David.html."""
+"""BERICHT 3 – „Mein Ansatz und Davids Ideen im Vergleich“ (DD-Stopp, Vol-Targeting).
+
+Liest die Zahlen aus Schritt 5 (report/overlay.json) und schreibt report/Ansatz_vs_David.html.
+Daraus macht render_pdf.js das PDF in ../berichte/.
+
+Aufbau dieser Datei:
+  1. Zahlen laden, Namen, Kurznamen und Farben der Varianten, Helfer zum Formatieren (pct, num, eur)
+  2. Tabellen und Diagramme (main_table, scatter = Rendite gegen Einbruch, curve, crisis_table, oos_table)
+  3. Der Berichtstext als großer HTML-Block (doc = f"""...""")
+
+Aufruf:  python3 bericht3_vergleich_david.py
+"""
 import json, math, datetime as dt, html
 
 O = json.load(open("report/overlay.json"))
 import os, sys
+# Ordner gemeinsam/ einbinden: dort liegen das Aussehen (stil.css) und das PDF-Werkzeug
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "gemeinsam"))
 import pfade
 css = "\n" + open(pfade.STIL_CSS).read()

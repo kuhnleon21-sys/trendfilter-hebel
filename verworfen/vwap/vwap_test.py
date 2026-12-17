@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""VWAP intraday strategy on QQQ (after Zarattini & Aziz 2023, "VWAP: The Holy Grail for Day Trading").
+"""VERWORFEN – VWAP-Strategie intraday auf den Nasdaq 100 (QQQ).
+
+Regel: über dem VWAP des Tages long, darunter short, abends glattstellen.
+Ergebnis: ohne Kosten Gewinn, mit realistischen Kosten keiner (siehe verworfen/LIESMICH.md).
+Kursdaten (qqq_*.json) sind nicht im Repo; fetch_polygon.py lädt sie neu.
+Aufruf: python3 vwap_test.py  (Yahoo-Daten)  oder  python3 vwap_test.py polygon
+
+Originalbeschreibung:
+VWAP intraday strategy on QQQ (after Zarattini & Aziz 2023, "VWAP: The Holy Grail for Day Trading").
 
 Rule: at every bar close during regular hours, hold +1 (long) if close > session VWAP,
 -1 (short) if close < VWAP. Position taken at that close, held to the next close.

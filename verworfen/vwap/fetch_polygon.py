@@ -1,3 +1,9 @@
+"""Lädt 1-Minuten-Kurse von QQQ bei Polygon (Dez. 2024 bis Dez. 2026) nach qqq_1m_polygon.json.
+
+Braucht einen Polygon-API-Schlüssel (hier über die Umgebung eingesetzt, nicht im Code).
+Lädt in 30-Tage-Stücken, wartet zwischen den Abrufen 13 Sekunden (Limit des kostenlosen Zugangs)
+und speichert nach jedem Stück, damit ein Abbruch nichts verliert.
+"""
 import json, time, urllib.request, datetime as dt, os
 out = "qqq_1m_polygon.json"
 bars = json.load(open(out)) if os.path.exists(out) else {}

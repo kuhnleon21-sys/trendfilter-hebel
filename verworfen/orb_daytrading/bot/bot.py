@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Paper-trading bot built on the day-trader-skill pack.
+"""VERWORFEN – Papier-Trading-Bot für Opening-Range-Breakouts (Day-Trading).
+
+Warum verworfen: Im Backtest über 60 Tage −15 %, Kosten fressen den Vorteil (siehe verworfen/LIESMICH.md).
+Läuft so nicht mehr: braucht die Skills des day-trader-skill-Pakets unter /root/.claude/skills.
+
+Originalbeschreibung:
+Paper-trading bot built on the day-trader-skill pack.
 
 One run ("tick"):
   1. manage open paper positions (stop / target / flat by 15:55 ET) from real 5-min bars

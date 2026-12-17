@@ -30,6 +30,6 @@ Die großen Rohdaten (Minutenkurse) sind nicht im Repo, sie lassen sich mit den 
 
 ## Donchian und Dual Momentum (9 ETFs)
 
-Getestet in `strategien/01_trendfilter_hebel/code/daily_test.py`, 2006–2026, vor Steuer:
+Getestet in `strategien/01_trendfilter_hebel/code/schritt1_ideen_vergleich.py`, 2006–2026, vor Steuer:
 Donchian 55/20 3,0 % p.a., Dual Momentum (Top 2) 6,4 % p.a., S&P 500 halten 10,6 % p.a.
 **Warum verworfen:** Deutlich weniger Rendite als Kaufen und Halten. Der Trendfilter auf den S&P 500 war der beste Kandidat und wurde zu Strategie 01.
