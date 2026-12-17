@@ -1,5 +1,7 @@
 # Propchallenge 91 % · Momentum-Wochenstrategie ohne Hebel
 
+> ⚠️ **Nachtest unter FTMO-Regeln (Dezember 2026):** Die Quote im Namen stammt aus dem vereinfachten Test (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **53 von 100 (streng: 17), Median 332 Tage bis beide Phasen bestanden. Unter FTMO-Regeln trotzdem die beste der drei Varianten.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+
 | | |
 |---|---|
 | **Status** | 🔬 Backtest fertig. Prop Firm ohne Zeitlimit: weiter zu Papierhandel denkbar · Eigenes Depot: ❌ durchgefallen |

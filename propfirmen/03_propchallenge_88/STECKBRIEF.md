@@ -1,8 +1,10 @@
 # Propchallenge 88 % · Momentum-Wochenstrategie mit 1,25-fachem Hebel
 
+> ⚠️ **Nachtest unter FTMO-Regeln (Dezember 2026):** Die Quote im Namen stammt aus dem vereinfachten Test (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **30 von 100 (streng: 13). Der Vorteil gegenüber 1x verschwindet: Unter FTMO-Regeln ist 1x klar besser.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+
 | | |
 |---|---|
-| **Status** | 🔬 Backtest fertig. Mittelweg für Prop Firms **ohne Zeitlimit** mit **festem** Verlustlimit |
+| **Status** | 🔬 Backtest fertig. Im FTMO-Nachtest schwächer als ohne Hebel |
 | **Variante** | Gleiche Regeln wie [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md), nur **1,25x Hebel: 25 % des Kontos je Aktie** (bis 125 % investiert) |
 | **Markt** | 22 US- und EU-Einzelaktien, als CFDs im Prop-Konto |
 | **Vergleichsmaßstab** | Propchallenge 91 % (ohne Hebel) und [68 %](../02_propchallenge_68/STECKBRIEF.md) (1,5x); Kaufen und Halten der 22 Aktien und des SPY |
@@ -73,4 +75,4 @@ Bericht: [Prop_Challenges_100_Hebel_1_25.pdf](berichte/Prop_Challenges_100_Hebel
 
 ## Entscheidung
 
-Empfohlene Variante für eine Prop Firm **ohne Zeitlimit mit festem Verlustlimit**, wenn 91 % zu langsam sind. Bei trailing Limit oder Zeitlimit unter 90 Tagen nicht geeignet.
+Im vereinfachten Test der beste Mittelweg. **Nach dem FTMO-Nachtest nicht mehr empfohlen:** Dort besteht 1,25x nur 30 von 100 gegen 53 ohne Hebel. Bei trailing Limit oder Zeitlimit unter 90 Tagen ohnehin nicht geeignet.

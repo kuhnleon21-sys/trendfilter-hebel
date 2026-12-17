@@ -1,0 +1,669 @@
+{
+ "daten_bis": "2026-12-16",
+ "szenarien": {
+  "0 wie bisher": [
+   0.0,
+   null,
+   "vortag",
+   0,
+   false,
+   false
+  ],
+  "1 + Tageslimit ab Saldo (FTMO)": [
+   0.0,
+   null,
+   "saldo",
+   0,
+   false,
+   false
+  ],
+  "2 + Tagestiefs (mittel)": [
+   0.0,
+   null,
+   "saldo",
+   0.5,
+   false,
+   false
+  ],
+  "3 + Spread 0,02 % + Übernachtgebühr": [
+   0.0002,
+   0.025,
+   "saldo",
+   0.5,
+   false,
+   false
+  ],
+  "4 + Wechselkurs": [
+   0.0002,
+   0.025,
+   "saldo",
+   0.5,
+   false,
+   true
+  ],
+  "5 + Phase 2 = FTMO realistisch": [
+   0.0002,
+   0.025,
+   "saldo",
+   0.5,
+   true,
+   true
+  ],
+  "6 FTMO streng": [
+   0.0005,
+   0.05,
+   "max",
+   1.0,
+   true,
+   true
+  ],
+  "5b realistisch + jeden Abend schließen/neu eröffnen": [
+   0.0002,
+   0.025,
+   "saldo",
+   0.5,
+   true,
+   true,
+   true
+  ],
+  "6b streng + jeden Abend schließen/neu eröffnen": [
+   0.0005,
+   0.05,
+   "max",
+   1.0,
+   true,
+   true,
+   true
+  ]
+ },
+ "laeufe": [
+  {
+   "hebel": 1.0,
+   "szenario": "0 wie bisher",
+   "phase1": 89,
+   "bestanden": 89,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Gesamtlimit": 9,
+    "Phase 1: Tageslimit": 2
+   },
+   "median": 241.0,
+   "bis": {
+    "60": 8,
+    "90": 15,
+    "180": 37,
+    "365": 65
+   },
+   "inaktiv": 55,
+   "erste80": 73,
+   "letzte20": 16
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "1 + Tageslimit ab Saldo (FTMO)",
+   "phase1": 85,
+   "bestanden": 85,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 9,
+    "Phase 1: Gesamtlimit": 6
+   },
+   "median": 224.0,
+   "bis": {
+    "60": 8,
+    "90": 15,
+    "180": 37,
+    "365": 63
+   },
+   "inaktiv": 52,
+   "erste80": 69,
+   "letzte20": 16
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "2 + Tagestiefs (mittel)",
+   "phase1": 77,
+   "bestanden": 77,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 20,
+    "Phase 1: Gesamtlimit": 3
+   },
+   "median": 181.0,
+   "bis": {
+    "60": 8,
+    "90": 15,
+    "180": 37,
+    "365": 63
+   },
+   "inaktiv": 47,
+   "erste80": 61,
+   "letzte20": 16
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "3 + Spread 0,02 % + Übernachtgebühr",
+   "phase1": 75,
+   "bestanden": 75,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 21,
+    "Phase 1: Gesamtlimit": 4
+   },
+   "median": 208.0,
+   "bis": {
+    "60": 6,
+    "90": 14,
+    "180": 33,
+    "365": 53
+   },
+   "inaktiv": 49,
+   "erste80": 60,
+   "letzte20": 15
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "4 + Wechselkurs",
+   "phase1": 74,
+   "bestanden": 74,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 21,
+    "Phase 1: Gesamtlimit": 5
+   },
+   "median": 237.0,
+   "bis": {
+    "60": 7,
+    "90": 13,
+    "180": 31,
+    "365": 51
+   },
+   "inaktiv": 54,
+   "erste80": 59,
+   "letzte20": 15
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "5 + Phase 2 = FTMO realistisch",
+   "phase1": 74,
+   "bestanden": 53,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 21,
+    "Phase 2: Tageslimit": 6,
+    "Phase 2: Gesamtlimit": 15,
+    "Phase 1: Gesamtlimit": 5
+   },
+   "median": 332.0,
+   "bis": {
+    "60": 0,
+    "90": 1,
+    "180": 9,
+    "365": 29
+   },
+   "inaktiv": 59,
+   "erste80": 47,
+   "letzte20": 6
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "6 FTMO streng",
+   "phase1": 38,
+   "bestanden": 17,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 51,
+    "Phase 2: Tageslimit": 16,
+    "Phase 2: Gesamtlimit": 5,
+    "Phase 1: Gesamtlimit": 11
+   },
+   "median": 211.0,
+   "bis": {
+    "60": 0,
+    "90": 1,
+    "180": 4,
+    "365": 12
+   },
+   "inaktiv": 47,
+   "erste80": 16,
+   "letzte20": 1
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "5b realistisch + jeden Abend schließen/neu eröffnen",
+   "phase1": 75,
+   "bestanden": 54,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Gesamtlimit": 20,
+    "Phase 1: Gesamtlimit": 21,
+    "Phase 1: Tageslimit": 4,
+    "Phase 2: Tageslimit": 1
+   },
+   "median": 392.5,
+   "bis": {
+    "60": 0,
+    "90": 1,
+    "180": 6,
+    "365": 25
+   },
+   "inaktiv": 62,
+   "erste80": 50,
+   "letzte20": 4
+  },
+  {
+   "hebel": 1.0,
+   "szenario": "6b streng + jeden Abend schließen/neu eröffnen",
+   "phase1": 28,
+   "bestanden": 14,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Gesamtlimit": 14,
+    "Phase 1: Tageslimit": 20,
+    "Phase 1: Gesamtlimit": 52
+   },
+   "median": 477.0,
+   "bis": {
+    "60": 0,
+    "90": 0,
+    "180": 2,
+    "365": 4
+   },
+   "inaktiv": 57,
+   "erste80": 14,
+   "letzte20": 0
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "0 wie bisher",
+   "phase1": 87,
+   "bestanden": 87,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 3,
+    "Phase 1: Gesamtlimit": 10
+   },
+   "median": 151.0,
+   "bis": {
+    "60": 15,
+    "90": 22,
+    "180": 52,
+    "365": 70
+   },
+   "inaktiv": 49,
+   "erste80": 71,
+   "letzte20": 16
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "1 + Tageslimit ab Saldo (FTMO)",
+   "phase1": 75,
+   "bestanden": 75,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 23,
+    "Phase 1: Gesamtlimit": 2
+   },
+   "median": 121.0,
+   "bis": {
+    "60": 15,
+    "90": 22,
+    "180": 52,
+    "365": 67
+   },
+   "inaktiv": 42,
+   "erste80": 59,
+   "letzte20": 16
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "2 + Tagestiefs (mittel)",
+   "phase1": 64,
+   "bestanden": 64,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 34,
+    "Phase 1: Gesamtlimit": 2
+   },
+   "median": 117.0,
+   "bis": {
+    "60": 14,
+    "90": 21,
+    "180": 49,
+    "365": 60
+   },
+   "inaktiv": 38,
+   "erste80": 51,
+   "letzte20": 13
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "3 + Spread 0,02 % + Übernachtgebühr",
+   "phase1": 58,
+   "bestanden": 58,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 39,
+    "Phase 1: Gesamtlimit": 3
+   },
+   "median": 117.5,
+   "bis": {
+    "60": 13,
+    "90": 19,
+    "180": 40,
+    "365": 51
+   },
+   "inaktiv": 38,
+   "erste80": 46,
+   "letzte20": 12
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "4 + Wechselkurs",
+   "phase1": 50,
+   "bestanden": 50,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 39,
+    "Phase 1: Gesamtlimit": 11
+   },
+   "median": 108.5,
+   "bis": {
+    "60": 14,
+    "90": 20,
+    "180": 38,
+    "365": 48
+   },
+   "inaktiv": 37,
+   "erste80": 39,
+   "letzte20": 11
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "5 + Phase 2 = FTMO realistisch",
+   "phase1": 50,
+   "bestanden": 30,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Tageslimit": 15,
+    "Phase 1: Tageslimit": 39,
+    "Phase 2: Gesamtlimit": 5,
+    "Phase 1: Gesamtlimit": 11
+   },
+   "median": 182.0,
+   "bis": {
+    "60": 2,
+    "90": 6,
+    "180": 15,
+    "365": 26
+   },
+   "inaktiv": 41,
+   "erste80": 26,
+   "letzte20": 4
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "6 FTMO streng",
+   "phase1": 28,
+   "bestanden": 13,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Tageslimit": 15,
+    "Phase 1: Tageslimit": 66,
+    "Phase 1: Gesamtlimit": 6
+   },
+   "median": 168.0,
+   "bis": {
+    "60": 0,
+    "90": 3,
+    "180": 7,
+    "365": 12
+   },
+   "inaktiv": 35,
+   "erste80": 13,
+   "letzte20": 0
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "5b realistisch + jeden Abend schließen/neu eröffnen",
+   "phase1": 55,
+   "bestanden": 39,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 18,
+    "Phase 2: Gesamtlimit": 9,
+    "Phase 1: Gesamtlimit": 27,
+    "Phase 2: Tageslimit": 7
+   },
+   "median": 250.0,
+   "bis": {
+    "60": 1,
+    "90": 5,
+    "180": 13,
+    "365": 29
+   },
+   "inaktiv": 46,
+   "erste80": 34,
+   "letzte20": 5
+  },
+  {
+   "hebel": 1.25,
+   "szenario": "6b streng + jeden Abend schließen/neu eröffnen",
+   "phase1": 28,
+   "bestanden": 9,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Gesamtlimit": 15,
+    "Phase 1: Tageslimit": 33,
+    "Phase 1: Gesamtlimit": 39,
+    "Phase 2: Tageslimit": 4
+   },
+   "median": 223.0,
+   "bis": {
+    "60": 0,
+    "90": 1,
+    "180": 3,
+    "365": 8
+   },
+   "inaktiv": 40,
+   "erste80": 9,
+   "letzte20": 0
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "0 wie bisher",
+   "phase1": 71,
+   "bestanden": 71,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 15,
+    "Phase 1: Gesamtlimit": 14
+   },
+   "median": 95.0,
+   "bis": {
+    "60": 23,
+    "90": 32,
+    "180": 55,
+    "365": 67
+   },
+   "inaktiv": 37,
+   "erste80": 59,
+   "letzte20": 12
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "1 + Tageslimit ab Saldo (FTMO)",
+   "phase1": 60,
+   "bestanden": 60,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 37,
+    "Phase 1: Gesamtlimit": 3
+   },
+   "median": 84.5,
+   "bis": {
+    "60": 22,
+    "90": 32,
+    "180": 51,
+    "365": 60
+   },
+   "inaktiv": 32,
+   "erste80": 50,
+   "letzte20": 10
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "2 + Tagestiefs (mittel)",
+   "phase1": 51,
+   "bestanden": 51,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 46,
+    "Phase 1: Gesamtlimit": 3
+   },
+   "median": 84.0,
+   "bis": {
+    "60": 18,
+    "90": 27,
+    "180": 43,
+    "365": 51
+   },
+   "inaktiv": 29,
+   "erste80": 42,
+   "letzte20": 9
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "3 + Spread 0,02 % + Übernachtgebühr",
+   "phase1": 47,
+   "bestanden": 47,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 49,
+    "Phase 1: Gesamtlimit": 4
+   },
+   "median": 98.0,
+   "bis": {
+    "60": 15,
+    "90": 21,
+    "180": 37,
+    "365": 47
+   },
+   "inaktiv": 30,
+   "erste80": 38,
+   "letzte20": 9
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "4 + Wechselkurs",
+   "phase1": 40,
+   "bestanden": 40,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 58,
+    "Phase 1: Gesamtlimit": 2
+   },
+   "median": 78.5,
+   "bis": {
+    "60": 16,
+    "90": 22,
+    "180": 33,
+    "365": 40
+   },
+   "inaktiv": 28,
+   "erste80": 36,
+   "letzte20": 4
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "5 + Phase 2 = FTMO realistisch",
+   "phase1": 40,
+   "bestanden": 18,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Tageslimit": 17,
+    "Phase 1: Tageslimit": 58,
+    "Phase 2: Gesamtlimit": 5,
+    "Phase 1: Gesamtlimit": 2
+   },
+   "median": 113.0,
+   "bis": {
+    "60": 1,
+    "90": 5,
+    "180": 14,
+    "365": 18
+   },
+   "inaktiv": 31,
+   "erste80": 17,
+   "letzte20": 1
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "6 FTMO streng",
+   "phase1": 24,
+   "bestanden": 6,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Tageslimit": 18,
+    "Phase 1: Tageslimit": 72,
+    "Phase 1: Gesamtlimit": 4
+   },
+   "median": 138.5,
+   "bis": {
+    "60": 1,
+    "90": 1,
+    "180": 4,
+    "365": 6
+   },
+   "inaktiv": 24,
+   "erste80": 6,
+   "letzte20": 0
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "5b realistisch + jeden Abend schließen/neu eröffnen",
+   "phase1": 50,
+   "bestanden": 26,
+   "offen": 0,
+   "gruende": {
+    "Phase 1: Tageslimit": 25,
+    "Phase 2: Gesamtlimit": 15,
+    "Phase 1: Gesamtlimit": 25,
+    "Phase 2: Tageslimit": 9
+   },
+   "median": 177.0,
+   "bis": {
+    "60": 2,
+    "90": 4,
+    "180": 13,
+    "365": 25
+   },
+   "inaktiv": 38,
+   "erste80": 22,
+   "letzte20": 4
+  },
+  {
+   "hebel": 1.5,
+   "szenario": "6b streng + jeden Abend schließen/neu eröffnen",
+   "phase1": 33,
+   "bestanden": 10,
+   "offen": 0,
+   "gruende": {
+    "Phase 2: Gesamtlimit": 12,
+    "Phase 2: Tageslimit": 11,
+    "Phase 1: Tageslimit": 40,
+    "Phase 1: Gesamtlimit": 27
+   },
+   "median": 188.0,
+   "bis": {
+    "60": 1,
+    "90": 3,
+    "180": 4,
+    "365": 10
+   },
+   "inaktiv": 31,
+   "erste80": 10,
+   "letzte20": 0
+  }
+ ]
+}

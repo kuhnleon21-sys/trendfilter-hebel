@@ -1,8 +1,10 @@
 # Propchallenge 68 % · Momentum-Wochenstrategie mit 1,5-fachem Hebel
 
+> ⚠️ **Nachtest unter FTMO-Regeln (Dezember 2026):** Die Quote im Namen stammt aus dem vereinfachten Test (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **18 von 100 (streng: 6). Unter FTMO-Regeln ist 1x klar besser.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+
 | | |
 |---|---|
-| **Status** | 🔬 Backtest fertig. Für Prop Firms mit Zeitlimit um 90 Tage; ohne Zeitlimit ist [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md) besser |
+| **Status** | 🔬 Backtest fertig. Im FTMO-Nachtest nur 18 von 100; [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md) ist besser |
 | **Variante** | Gleiche Regeln wie Propchallenge 91 %, nur **1,5x Hebel: 30 % des Kontos je Aktie** (bis 150 % investiert) |
 | **Markt** | 22 US- und EU-Einzelaktien, als CFDs im Prop-Konto |
 | **Vergleichsmaßstab** | Propchallenge 91 % (ohne Hebel); Kaufen und Halten der 22 Aktien und des SPY |

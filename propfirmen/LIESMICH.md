@@ -2,15 +2,17 @@
 
 Strategien, die nicht im eigenen Depot, sondern in einem **Prop-Firm-Konto** (Challenge, danach Funded Account) gehandelt werden sollen.
 Jede Variante hat einen eigenen, in sich vollständigen Ordner (`STECKBRIEF.md`, `berichte/`, `code/`), damit man jederzeit auf sie zurückgreifen kann.
-**Der Name nennt die Bestehensquote** aus 100 nachgespielten Challenges (festes Limit, ohne Kosten).
+**Der Name nennt die Bestehensquote** aus 100 nachgespielten Challenges im vereinfachten Test (nur Phase 1, festes Limit, ohne Kosten).
+
+> ⚠️ **Nachtest unter FTMO-Regeln:** Mit Phase 2, Tageslimit ab Saldo, Verlust während des Tages, Übernachtgebühren und Wechselkurs sinken die Quoten deutlich, auf **53 % (1x), 30 % (1,25x) und 18 % (1,5x)**. Ohne Hebel ist dort am besten. Details: [FTMO-realistisch](ftmo_realistisch/LIESMICH.md).
 
 ## Varianten
 
-| Ordner | Strategie | Bestanden (fest / trailing) | Median bis +10 % | In 90 Tagen bestanden | Größter Einbruch | Wofür |
-|---|---|---|---|---|---|---|
-| [Propchallenge 91 %](01_propchallenge_91/STECKBRIEF.md) | Momentum-Wochenstrategie, ohne Hebel | 91 / 81 | 224 Tage | 15 | −19 % | Prop Firm **ohne Zeitlimit** |
-| [Propchallenge 88 %](03_propchallenge_88/STECKBRIEF.md) | dieselbe, 1,25x Hebel | 88 / 68 | 152 Tage | 24 | −24 % | Prop Firm **ohne Zeitlimit, festes Limit**, schneller als 91 % |
-| [Propchallenge 68 %](02_propchallenge_68/STECKBRIEF.md) | dieselbe, 1,5x Hebel | 68 / 60 | 96 Tage | 33 | −28 % | Prop Firm mit Zeitlimit um 90 Tage |
+| Ordner | Strategie | Bestanden (fest / trailing) | FTMO realistisch (beide Phasen) | Median bis +10 % | In 90 Tagen bestanden | Größter Einbruch | Wofür |
+|---|---|---|---|---|---|---|---|
+| [Propchallenge 91 %](01_propchallenge_91/STECKBRIEF.md) | Momentum-Wochenstrategie, ohne Hebel | 91 / 81 | **53** | 224 Tage | 15 | −19 % | Prop Firm **ohne Zeitlimit** |
+| [Propchallenge 88 %](03_propchallenge_88/STECKBRIEF.md) | dieselbe, 1,25x Hebel | 88 / 68 | 30 | 152 Tage | 24 | −24 % | nur vereinfachter Test; unter FTMO-Regeln schwächer als 1x |
+| [Propchallenge 68 %](02_propchallenge_68/STECKBRIEF.md) | dieselbe, 1,5x Hebel | 68 / 60 | 18 | 96 Tage | 33 | −28 % | nur vereinfachter Test; unter FTMO-Regeln schwächer als 1x |
 
 ## Testregeln: was gilt, was ist angepasst
 
