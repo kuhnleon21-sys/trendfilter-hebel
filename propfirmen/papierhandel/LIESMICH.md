@@ -5,7 +5,9 @@ Geprüft wird nicht, ob die Challenge bestanden wird (dafür ist die Zeit zu kur
 
 Gehandelt wird nur die Variante **ohne Hebel** (20 % des Kontos je Aktie). Die Varianten 88 % und 68 % kaufen dieselben Aktien, nur mehr davon. Ihre Ergebnisse lassen sich aus dem Tagebuch hochrechnen.
 
-## Ablauf jede Woche
+**Automatisch statt von Hand:** Der [Bot](bot/LIESMICH.md) erledigt Kauf, Verkauf und Tagebuch selbst (Windows + MetaTrader 5).
+
+## Ablauf jede Woche (von Hand)
 
 | Wann | Was | Befehl |
 |---|---|---|
@@ -46,6 +48,7 @@ Zusätzlich im Demo-Konto prüfen und notieren:
 | `papier.py` | Montag: Signal und Kaufliste · Freitag: Ergebnis eintragen und mit dem Backtest vergleichen · Bilanz |
 | `signal_kern.py` | Die Regeln der Strategie, ohne festen Stichtag (lädt frische Kurse von Yahoo, nicht im Repo) |
 | `pruefen.py` | Beweis, dass `signal_kern.py` für alle 1.032 Wochen seit 2006 dieselben Aktien wählt wie der Backtest |
+| `bot/` | Automatischer Handel mit MetaTrader 5 unter Windows, siehe [bot/LIESMICH.md](bot/LIESMICH.md) |
 | `journal/` | Dein Tagebuch (`trades.csv`, `wochen.csv`). Liegt nicht im Repo, weil es deine Kontodaten enthält |
 
 Braucht Python mit `numpy` und `pandas`. Die Strategie: [Steckbrief Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md).

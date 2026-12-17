@@ -12,3 +12,4 @@ propfirmen/*/code/report/*.html
 
 # Papierhandel: Tagebuch mit Kontodaten bleibt lokal
 propfirmen/papierhandel/journal/
+propfirmen/papierhandel/bot/konfig.json
