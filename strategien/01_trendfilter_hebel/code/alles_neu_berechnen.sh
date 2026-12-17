@@ -18,6 +18,6 @@ python3 bericht1_analyse.py
 $PDF report/Trendfilter_Hebel_Analyse.html    ../berichte/Trendfilter_Hebel_Analyse.pdf
 python3 bericht2_steuern.py
 $PDF report/Trendfilter_Hebel_nach_Steuern.html ../berichte/Trendfilter_Hebel_nach_Steuern.pdf
-python3 bericht3_vergleich_kollege.py
-$PDF report/Ansatz_vs_Kollege.html               ../berichte/Trendfilter_vs_Kollege_Vergleich.pdf
+python3 bericht3_risikobremsen.py
+$PDF report/Risikobremsen.html                    ../berichte/Trendfilter_Risikobremsen.pdf
 echo "Fertig."

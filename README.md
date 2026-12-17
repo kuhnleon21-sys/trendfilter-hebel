@@ -10,7 +10,7 @@ Meine Suche nach Strategien, die nach Kosten und deutschen Steuern **mehr bringe
 | 📊 **Strategie 01: Trendfilter mit Hebel** (Regeln, Ergebnisse) | [Steckbrief](strategien/01_trendfilter_hebel/STECKBRIEF.md) |
 | 📄 Bericht 1: Analyse 2x/3x/4x (vor Steuern) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_Analyse.pdf) |
 | 📄 Bericht 2: Alles nach deutschen Steuern | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_nach_Steuern.pdf) |
-| 📄 Bericht 3: Mein Ansatz und die Ideen eines Kollegen im Vergleich | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_vs_Kollege_Vergleich.pdf) |
+| 📄 Bericht 3: Trendfilter mit Risiko-Bremsen (DD-Stopp, Vol-Targeting) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Risikobremsen.pdf) |
 | 🏦 **Prop Firms: Momentum-Wochenstrategie** (Steckbrief, 100 Challenges) | [Steckbrief](propfirmen/01_momentum_woche/STECKBRIEF.md) · [PDF](propfirmen/01_momentum_woche/berichte/Prop_Challenges_100.pdf) |
 | 💻 **Code verstehen** (welche Datei was macht, in welcher Reihenfolge) | [Wegweiser](strategien/01_trendfilter_hebel/code/LIESMICH.md) |
 | ❌ Was nicht funktioniert hat und warum | [Verworfen](verworfen/LIESMICH.md) |

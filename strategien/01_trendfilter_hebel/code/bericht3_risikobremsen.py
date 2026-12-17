@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""BERICHT 3 – „Mein Ansatz und die Ideen eines Kollegen im Vergleich“ (DD-Stopp, Vol-Targeting).
+"""BERICHT 3 – „Trendfilter mit Risiko-Bremsen“: DD-Stopp und Vol-Targeting im Vergleich.
 
-Liest die Zahlen aus Schritt 5 (report/overlay.json) und schreibt report/Ansatz_vs_Kollege.html.
+Liest die Zahlen aus Schritt 5 (report/overlay.json) und schreibt report/Risikobremsen.html.
 Daraus macht render_pdf.js das PDF in ../berichte/.
 
 Aufbau dieser Datei:
@@ -9,7 +9,7 @@ Aufbau dieser Datei:
   2. Tabellen und Diagramme (main_table, scatter = Rendite gegen Einbruch, curve, crisis_table, oos_table)
   3. Der Berichtstext als großer HTML-Block (die Variable doc, ein f-String)
 
-Aufruf:  python3 bericht3_vergleich_kollege.py
+Aufruf:  python3 bericht3_risikobremsen.py
 """
 import json, math, datetime as dt, html
 
@@ -21,12 +21,12 @@ import pfade
 css = "\n" + open(pfade.STIL_CSS).read()
 e = html.escape
 B1, OURS, DDS, VT2, DAV, VT3 = ("1x Kaufen & Halten", "2x Filter (Basis)", "2x Filter + DD-Stopp", "Vol-Targeting + Filter",
-                                "Vol-Targeting ohne Hebel (Idee des Kollegen)", "Vol-Targeting + Filter bis 3x")
+                                "Vol-Targeting ohne Hebel", "Vol-Targeting + Filter bis 3x")
 VS = (B1, OURS, DDS, VT2, DAV, VT3)
 NAME = {B1: "ETF kaufen & halten", OURS: "Mein Ansatz: 2x mit Trendfilter", DDS: "Mein Ansatz + Notausstieg (DD-Stopp)",
-        VT2: "Mein Ansatz + Vol-Targeting (bis 2x)", DAV: "Idee des Kollegen: Vol-Targeting ohne Hebel", VT3: "Vol-Targeting mit Filter bis 3x"}
-SHORT = {B1: "ETF halten", OURS: "Mein 2x", DDS: "2x + DD-Stopp", VT2: "2x + Vol-Target.", DAV: "Idee Kollege", VT3: "Vol-Target. bis 3x"}
-WHO = {B1: "Vergleich", OURS: "ich", DDS: "Vorschlag Kollege", VT2: "Mischung", DAV: "Kollege", VT3: "Argument Kollege"}
+        VT2: "Mein Ansatz + Vol-Targeting (bis 2x)", DAV: "Vol-Targeting ohne Hebel und ohne Filter", VT3: "Vol-Targeting mit Filter bis 3x"}
+SHORT = {B1: "ETF halten", OURS: "Mein 2x", DDS: "2x + DD-Stopp", VT2: "2x + Vol-Target.", DAV: "Vol-Target. 1x", VT3: "Vol-Target. bis 3x"}
+WHO = {B1: "Vergleich", OURS: "Grundversion", DDS: "Bremse 1", VT2: "Bremse 2", DAV: "Bremse 2 pur", VT3: "Bremse 2 + Hebel"}
 COL = {B1: "#8A8F99", OURS: "#E07A2F", DDS: "#C9A227", VT2: "#2E7D4F", DAV: "#2F6690", VT3: "#B23A3A"}
 
 
@@ -68,7 +68,7 @@ def main_table(a):
         rows.append('<tr%s><td class="l">%s</td><td class="l" style="color:var(--muted)">%s</td><td>%s</td><td%s>%s</td><td>%s</td><td%s>%s</td><td%s>%s</td><td>%s</td></tr>' % (
             hl, e(NAME[v]), WHO[v], pct(m(a, v, "cagr_vor")), g("cagr_nach", best_r), pct(m(a, v, "cagr_nach")), eur(m(a, v, "final_nach")),
             g("sharpe", best_s), num_c(m(a, v, "sharpe")), g("mdd_nach", best_d), pct(m(a, v, "mdd_nach"), 0), ("%.1f" % m(a, v, "trades_py")).replace(".", ",")))
-    return ('<table><tr><th class="l">Variante</th><th class="l">Idee von</th><th>Rendite p.a. vor Steuer</th><th>Rendite p.a. nach Steuer</th>'
+    return ('<table><tr><th class="l">Variante</th><th class="l">Art</th><th>Rendite p.a. vor Steuer</th><th>Rendite p.a. nach Steuer</th>'
             '<th>Endwert nach Steuer</th><th>Sharpe</th><th>Größter Einbruch</th><th>Umschichtungen pro Jahr</th></tr>' + "".join(rows) + "</table>")
 
 
@@ -157,7 +157,7 @@ S, Q = "SPY", "QQQ"
 gap = m(S, OURS, "cagr_nach") - m(S, B1, "cagr_nach")
 
 doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
-<title>Mein Ansatz und die Ideen eines Kollegen im Vergleich</title>
+<title>Trendfilter mit Risiko-Bremsen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
 <style>{css}
 table {{ font-size:8.5pt; }} th {{ font-size:7.5pt; }}
@@ -166,15 +166,15 @@ table {{ font-size:8.5pt; }} th {{ font-size:7.5pt; }}
 </style></head><body>
 
 <p class="eyebrow">Gegenüberstellung · S&amp;P 500 1993–2026 · Nasdaq 100 1999–2026 · nach deutscher Steuer</p>
-<h1>Mehr Rendite oder weniger Risiko? Mein Ansatz und die Ideen eines Kollegen im Vergleich</h1>
-<p class="lede">Ein Kollege aus meiner Trading-Gruppe hat kritisiert, dass meine Strategie kaum ein besseres Verhältnis von Rendite zu Risiko hat als ein normaler ETF, und einen Filter gegen große Verluste vorgeschlagen. Sein eigenes Projekt steuert die Positionsgröße nach der Schwankung des Marktes. Dieses Dokument stellt beide Denkweisen nebeneinander und prüft sie mit denselben Daten, Kosten und Steuern.</p>
+<h1>Mehr Rendite oder weniger Risiko? Mein Trendfilter mit Risiko-Bremsen</h1>
+<p class="lede">Meine Strategie bringt mehr Rendite als ein normaler ETF, hat aber kaum ein besseres Verhältnis von Rendite zu Risiko. Deshalb habe ich zwei Bremsen gegen große Verluste getestet: einen Notausstieg (DD-Stopp) und Vol-Targeting, das die Positionsgröße nach der Schwankung des Marktes steuert. Alles mit denselben Daten, Kosten und Steuern.</p>
 
 <div class="box dark">
 <p class="eyebrow" style="color:var(--accent)">Das Ergebnis in einem Satz</p>
-<p style="font-size:12pt;color:#F6F4EE">Beide haben recht, aber sie optimieren verschiedene Dinge: Der Ansatz des Kollegen macht die Fahrt ruhiger, meiner bringt mehr Geld. Was das Risiko senkt, kostet nach Steuern fast immer die Extra-Rendite.</p>
+<p style="font-size:12pt;color:#F6F4EE">Beide Denkweisen haben ihre Berechtigung, aber sie optimieren verschiedene Dinge: Vol-Targeting macht die Fahrt ruhiger, Hebel bringt mehr Geld. Was das Risiko senkt, kostet nach Steuern fast immer die Extra-Rendite.</p>
 <div class="big">
 <div><div class="num a">{pct(m(S, OURS, 'cagr_nach'))}</div><p>Mein Ansatz, Rendite pro Jahr nach Steuer<br>Sharpe {num_c(m(S, OURS, 'sharpe'))} · größter Einbruch {pct(m(S, OURS, 'mdd_nach'), 0)}</p></div>
-<div><div class="num" style="font-size:22pt;color:#9CC3E4">{pct(m(S, DAV, 'cagr_nach'))}</div><p>Grundidee des Kollegen (vereinfacht)<br>Sharpe {num_c(m(S, DAV, 'sharpe'))} · größter Einbruch {pct(m(S, DAV, 'mdd_nach'), 0)}</p></div>
+<div><div class="num" style="font-size:22pt;color:#9CC3E4">{pct(m(S, DAV, 'cagr_nach'))}</div><p>Vol-Targeting ohne Hebel<br>Sharpe {num_c(m(S, DAV, 'sharpe'))} · größter Einbruch {pct(m(S, DAV, 'mdd_nach'), 0)}</p></div>
 <div><div class="num" style="font-size:22pt">{pct(m(S, B1, 'cagr_nach'))}</div><p>ETF kaufen &amp; halten<br>Sharpe {num_c(m(S, B1, 'sharpe'))} · größter Einbruch {pct(m(S, B1, 'mdd_nach'), 0)}</p></div>
 </div>
 <p style="font-size:8.5pt">S&amp;P 500, 1993–2026, Start mit 10.000 €.</p>
@@ -182,42 +182,41 @@ table {{ font-size:8.5pt; }} th {{ font-size:7.5pt; }}
 
 <h2>1. Die beiden Ansätze auf einen Blick</h2>
 <table class="vs">
-<tr><th class="l"></th><th class="l">Mein Ansatz: Trendfilter mit Hebel</th><th class="l">Ansatz des Kollegen: Vol-Targeting nach Marktphasen</th></tr>
+<tr><th class="l"></th><th class="l">Mein Ansatz: Trendfilter mit Hebel</th><th class="l">Alternative: Vol-Targeting nach Marktphasen</th></tr>
 <tr><td>Ziel</td><td>Mehr Endvermögen als ein normaler ETF.</td><td>Gleichmäßigere Rendite, kleinere Einbrüche, bessere Rendite pro Risiko.</td></tr>
 <tr><td>Grundregel</td><td>Liegt der Index am Monatsende über seiner 200-Tage-Linie, ist man voll in einem 2x-ETF. Sonst Cash.</td><td>Je stärker der Markt schwankt, desto kleiner die Position. Ein Modell erkennt drei Marktphasen (ruhig, neutral, Stress) und sagt die Schwankung voraus.</td></tr>
 <tr><td>Hebel</td><td>Ja, 2x.</td><td>Nein, höchstens 100 % investiert.</td></tr>
 <tr><td>Handel</td><td>Etwa 1-mal pro Jahr ein Wechsel.</td><td>Laufende Anpassung der Positionsgröße.</td></tr>
-<tr><td>Steuern</td><td>Mit deutscher Abgeltungsteuer gerechnet.</td><td>Ohne Steuern gerechnet.</td></tr>
-<tr><td>Getestet auf</td><td>S&amp;P 500 und Nasdaq 100, Tagesdaten seit 1993.</td><td>9 Kryptowährungen (stündlich) und über 1.000 US-Aktien (täglich).</td></tr>
+<tr><td>Steuern</td><td>Mit deutscher Abgeltungsteuer gerechnet.</td><td>Häufige Anpassungen, in Deutschland steuerlich teurer.</td></tr>
 <tr><td>Komplexität</td><td>Eine Regel, eine Kennzahl.</td><td>Machine Learning (Random Forest, Hidden Markov Model), viele Merkmale.</td></tr>
 <tr><td>Stärke</td><td>Weicht langen Bärenmärkten aus, der Hebel holt in Aufwärtsphasen mehr heraus.</td><td>Deutlich ruhigerer Verlauf, beste Rendite pro Risiko.</td></tr>
 <tr><td>Schwäche</td><td>Hohe Einbrüche bleiben, Sharpe kaum besser als beim ETF.</td><td>Ohne Hebel weniger Rendite als der ETF. Häufiges Umschichten kostet in Deutschland Steuern.</td></tr>
 </table>
 
-<h2>2. Die Kritik, einfach erklärt</h2>
+<h2>2. Das Problem, einfach erklärt</h2>
 <p>Die <b>Sharpe Ratio</b> misst, wie viel Rendite man pro Einheit Schwankung bekommt. Mein Ansatz liegt bei {num_c(m(S, OURS, 'sharpe'))}, der normale ETF bei {num_c(m(S, B1, 'sharpe'))}. Das ist praktisch gleich.</p>
 <p>Ein Vergleich: Ich komme schneller ans Ziel, fahre aber auch riskanter. Pro Risiko fahre ich nicht besser, nur schneller. Die Mehrrendite kommt also vor allem vom Hebel, nicht davon, dass der Filter besonders klug wäre. Im schlimmsten Moment lag mein Depot trotzdem {pct(m(S, OURS, 'mdd_nach'), 0)} unter seinem Hoch.</p>
-<p>Der Vorschlag des Kollegen: eine Bremse gegen große Verluste (DD-Filter, DD = Drawdown = Einbruch vom Hoch). Und sein eigenes Projekt zeigt eine zweite Bremse: die Position nach der Schwankung des Marktes steuern (Vol-Targeting).</p>
+<p>Die Lösungsidee: Bremsen gegen große Verluste. Bremse 1 ist ein Notausstieg (DD-Stopp, DD = Drawdown = Einbruch vom Hoch). Bremse 2 steuert die Position nach der Schwankung des Marktes (Vol-Targeting).</p>
 
 <h2>3. Was ich getestet habe</h2>
 <p>Alle Varianten mit denselben Daten, Kosten (Gebühren, Hebelkosten, 0,1 % pro Umschichtung) und deutscher Steuer (26,375 %, Verlusttopf, Vorabpauschale). Die Regeln wurden vor dem Test festgelegt und nicht nachträglich optimiert.</p>
 <ol class="steps">
 <li><b>ETF kaufen &amp; halten:</b> der Vergleichsmaßstab.</li>
 <li><b>Mein Ansatz:</b> 2x-ETF über der 200-Tage-Linie, sonst Cash. Prüfung nur am Monatsende.</li>
-<li><b>Mein Ansatz + Notausstieg</b> (Vorschlag des Kollegen): zusätzlich sofort raus, wenn der Index 12 % unter seinem Hoch der letzten drei Monate liegt. Wieder rein erst am Monatsende.</li>
+<li><b>Mein Ansatz + Notausstieg</b> (Bremse 1): zusätzlich sofort raus, wenn der Index 12 % unter seinem Hoch der letzten drei Monate liegt. Wieder rein erst am Monatsende.</li>
 <li><b>Mein Ansatz + Vol-Targeting bis 2x:</b> bei Aufwärtstrend nicht immer voll 2x, sondern so viel, dass die Schwankung etwa 25 % pro Jahr beträgt. Ruhiger Markt: bis zu 2x. Wilder Markt: weniger. Wöchentlich angepasst.</li>
-<li><b>Grundidee des Kollegen, vereinfacht:</b> normaler ETF ohne Hebel und ohne Trendfilter, Positionsgröße so, dass die Schwankung etwa 15 % pro Jahr beträgt, höchstens 100 %. <i>Das ist nicht sein Modell</i> (ohne Machine Learning und Marktphasen), sondern nur der Kern der Idee.</li>
-<li><b>Vol-Targeting mit Filter bis 3x:</b> prüft das stärkste Argument des Kollegen: Wer eine bessere Sharpe hat, kann mehr Hebel nehmen und so bei gleichem Risiko mehr verdienen.</li>
+<li><b>Vol-Targeting ohne Hebel:</b> normaler ETF ohne Hebel und ohne Trendfilter, Positionsgröße so, dass die Schwankung etwa 15 % pro Jahr beträgt, höchstens 100 %. Vereinfacht, ohne Machine Learning und Marktphasen, nur der Kern der Idee.</li>
+<li><b>Vol-Targeting mit Filter bis 3x:</b> prüft das stärkste Argument für Vol-Targeting: Wer eine bessere Sharpe hat, kann mehr Hebel nehmen und so bei gleichem Risiko mehr verdienen.</li>
 </ol>
 
 <h2>4. Ergebnisse S&amp;P 500</h2>
 {main_table(S)}
 <p class="src">Grün = bester Wert der Spalte. Sharpe vor Steuer, ohne Abzug des Zinses. Endwert ab 10.000 € im Januar 1993.</p>
 <figure>{scatter(S)}<figcaption>Jeder Punkt ist eine Variante. Ideal wäre oben rechts: viel Rendite, wenig Einbruch. Über der gestrichelten Linie liegt die Variante nach Steuer vor dem ETF.</figcaption></figure>
-<p><b>Was man sieht:</b> Es gibt keinen Punkt oben rechts. Die Grundidee des Kollegen hat die beste Sharpe ({num_c(m(S, DAV, 'sharpe'))}) und einen kleineren Einbruch als der ETF, verdient aber nach Steuer {pct(m(S, B1, 'cagr_nach') - m(S, DAV, 'cagr_nach')).replace(' %', ' Prozentpunkte')} pro Jahr weniger. Vol-Targeting bis 2x verkleinert den Einbruch meines Ansatzes deutlich ({pct(m(S, VT2, 'mdd_nach'), 0)} statt {pct(m(S, OURS, 'mdd_nach'), 0)}), landet aber bei der Rendite des ETF. Nur die Varianten mit vollem Hebel liegen deutlich über dem ETF.</p>
+<p><b>Was man sieht:</b> Es gibt keinen Punkt oben rechts. Vol-Targeting ohne Hebel hat die beste Sharpe ({num_c(m(S, DAV, 'sharpe'))}) und einen kleineren Einbruch als der ETF, verdient aber nach Steuer {pct(m(S, B1, 'cagr_nach') - m(S, DAV, 'cagr_nach')).replace(' %', ' Prozentpunkte')} pro Jahr weniger. Vol-Targeting bis 2x verkleinert den Einbruch meines Ansatzes deutlich ({pct(m(S, VT2, 'mdd_nach'), 0)} statt {pct(m(S, OURS, 'mdd_nach'), 0)}), landet aber bei der Rendite des ETF. Nur die Varianten mit vollem Hebel liegen deutlich über dem ETF.</p>
 <figure>{legend((B1, OURS, VT2, DAV, VT3))}{curve(S, (B1, OURS, VT2, DAV, VT3))}<figcaption>Depotwert nach Steuern ab 10.000 €, logarithmische Skala. Am Ende ist alles verkauft und versteuert.</figcaption></figure>
 
-<h2>5. Das stärkste Argument des Kollegen: mehr Hebel bei gleichem Risiko</h2>
+<h2>5. Das stärkste Argument für Vol-Targeting: mehr Hebel bei gleichem Risiko</h2>
 <p>Die Idee ist richtig: Wenn eine Strategie pro Risiko besser ist, kann man sie stärker hebeln und bekommt bei gleichem Risiko mehr Rendite. Ich habe das mit bis zu 3x getestet.</p>
 <div class="grid two">
 <div class="card"><span class="pill ok">S&amp;P 500: teilweise bestätigt</span><h3>{pct(m(S, VT3, 'cagr_nach'))} statt {pct(m(S, OURS, 'cagr_nach'))} nach Steuer</h3><p>Bei fast gleichem größtem Einbruch ({pct(m(S, VT3, 'mdd_nach'), 0)} statt {pct(m(S, OURS, 'mdd_nach'), 0)}) bringt Vol-Targeting bis 3x etwa 1 Prozentpunkt mehr pro Jahr. Die Schwankung ist aber höher, die Sharpe sinkt auf {num_c(m(S, VT3, 'sharpe'))}.</p></div>
@@ -228,38 +227,37 @@ table {{ font-size:8.5pt; }} th {{ font-size:7.5pt; }}
 <h2>6. Wie sich die Varianten in Crashs verhalten (S&amp;P 500)</h2>
 {crisis_table(S)}
 <p class="src">Verlust vom Beginn bis zum Ende der Krise, vor Steuer. Grün = geringster Verlust.</p>
-<p>Vol-Targeting mit Filter verliert in drei von vier Krisen am wenigsten. Die Grundidee des Kollegen schützt besser als der ETF, aber deutlich schlechter als die Varianten mit Trendfilter: Ohne Filter bleibt sie im Dotcom-Crash und in der Finanzkrise investiert, nur mit kleinerer Position. Dafür verliert sie 2022 am wenigsten. Bei der Zinswende 2022 war mein Ansatz schlechter als der ETF: Der Markt fiel langsam und hin und her, der Filter sprang mehrfach raus und rein.</p>
+<p>Vol-Targeting mit Filter verliert in drei von vier Krisen am wenigsten. Vol-Targeting ohne Hebel schützt besser als der ETF, aber deutlich schlechter als die Varianten mit Trendfilter: Ohne Filter bleibt sie im Dotcom-Crash und in der Finanzkrise investiert, nur mit kleinerer Position. Dafür verliert sie 2022 am wenigsten. Bei der Zinswende 2022 war mein Ansatz schlechter als der ETF: Der Markt fiel langsam und hin und her, der Filter sprang mehrfach raus und rein.</p>
 
 <h2>7. Nasdaq 100</h2>
 {main_table(Q)}
-<p>Beim Nasdaq 100 ist das Bild ähnlich. Mein Ansatz liegt nach Steuer klar vor dem ETF, aber mit {pct(m(Q, OURS, 'mdd_nach'), 0)} größtem Einbruch. Hier hilft der Vorschlag des Kollegen mit dem Notausstieg wirklich: mehr Rendite <i>und</i> kleinerer Einbruch. Das liegt aber fast nur am Dotcom-Crash 2000–2002 und gilt in den letzten Jahren nicht mehr. Die Grundidee des Kollegen hat wieder die beste Sharpe und die schwächste Rendite.</p>
+<p>Beim Nasdaq 100 ist das Bild ähnlich. Mein Ansatz liegt nach Steuer klar vor dem ETF, aber mit {pct(m(Q, OURS, 'mdd_nach'), 0)} größtem Einbruch. Hier hilft der Notausstieg wirklich: mehr Rendite <i>und</i> kleinerer Einbruch. Das liegt aber fast nur am Dotcom-Crash 2000–2002 und gilt in den letzten Jahren nicht mehr. Vol-Targeting ohne Hebel hat wieder die beste Sharpe und die schwächste Rendite.</p>
 
 <h2>8. Gilt das auch in den letzten Jahren?</h2>
 <p>Ein wichtiger Test: Die ersten 80 % der Daten getrennt von den letzten 20 % (ab März 2020) auswerten. Funktioniert etwas nur in der fernen Vergangenheit, ist Vorsicht angebracht.</p>
 {oos_table()}
-<p>Beim S&amp;P 500 hat seit 2020 keine einzige Variante den ETF geschlagen. Mein Ansatz fällt auf {pct(oos(S, OURS, 'letzte 20 %', 'cagr_nach'))} pro Jahr, der ETF macht {pct(oos(S, B1, 'letzte 20 %', 'cagr_nach'))}. Beim Nasdaq 100 lief es dagegen für die Hebel-Varianten gut. Die Grundidee des Kollegen ist in beiden Abschnitten am stabilsten, aber immer unter dem ETF.</p>
+<p>Beim S&amp;P 500 hat seit 2020 keine einzige Variante den ETF geschlagen. Mein Ansatz fällt auf {pct(oos(S, OURS, 'letzte 20 %', 'cagr_nach'))} pro Jahr, der ETF macht {pct(oos(S, B1, 'letzte 20 %', 'cagr_nach'))}. Beim Nasdaq 100 lief es dagegen für die Hebel-Varianten gut. Vol-Targeting ohne Hebel ist in beiden Abschnitten am stabilsten, aber immer unter dem ETF.</p>
 
 <h2 class="pb">9. Bewertung</h2>
 <div class="grid">
-<div class="card"><span class="pill ok">Da hat der Kollege recht</span><h3>Risiko pro Rendite</h3><p>Mein Ansatz ist pro Risiko nicht besser als der ETF. Die Mehrrendite kommt vom Hebel. Vol-Targeting verbessert das Risiko deutlich und ist die robustere Idee.</p></div>
-<div class="card"><span class="pill warn">Da punktet mein Ansatz</span><h3>Geld nach Steuern</h3><p>Wer am Ende mehr Euro haben will, kommt um Hebel nicht herum. Wenige Umschichtungen sparen in Deutschland Steuern. Die Grundidee des Kollegen liegt nach Steuer unter dem ETF.</p></div>
+<div class="card"><span class="pill ok">Schwachpunkt meines Ansatzes</span><h3>Risiko pro Rendite</h3><p>Mein Ansatz ist pro Risiko nicht besser als der ETF. Die Mehrrendite kommt vom Hebel. Vol-Targeting verbessert das Risiko deutlich und ist die robustere Idee.</p></div>
+<div class="card"><span class="pill warn">Da punktet mein Ansatz</span><h3>Geld nach Steuern</h3><p>Wer am Ende mehr Euro haben will, kommt um Hebel nicht herum. Wenige Umschichtungen sparen in Deutschland Steuern. Vol-Targeting ohne Hebel liegt nach Steuer unter dem ETF.</p></div>
 <div class="card"><span class="pill no">Für beide gilt</span><h3>Keine Gratis-Rendite</h3><p>Keine Variante bringt gleichzeitig mehr Rendite und weniger Risiko, verlässlich über alle Zeiträume. Seit 2020 schlägt beim S&amp;P 500 keine den ETF.</p></div>
 </div>
 
 <h2>10. Offene Fragen für die Diskussion</h2>
 <ul>
 <li>Was ist das Ziel: weniger Schwankung oder mehr Endvermögen? Davon hängt ab, welcher Ansatz „besser“ ist.</li>
-<li>Wie sieht das vollständige Modell des Kollegen (mit Marktphasen und Machine Learning) auf S&amp;P 500 und Nasdaq 100 aus, nach Kosten und deutschen Steuern? Das habe ich noch nicht nachgerechnet.</li>
-<li>Würde er sein Modell mit Hebel kombinieren, um die bessere Sharpe in Rendite umzuwandeln?</li>
-<li>Wie stark ist sein Vorteil, wenn man bedenkt, dass sich die über 1.000 Aktien größtenteils gemeinsam bewegen und keine unabhängigen Tests sind?</li>
+<li>Wie sieht ein vollständiges Vol-Targeting-Modell mit Marktphasen und Machine Learning auf S&amp;P 500 und Nasdaq 100 aus, nach Kosten und deutschen Steuern? Das habe ich noch nicht nachgerechnet.</li>
+<li>Lässt sich die bessere Sharpe von Vol-Targeting mit Hebel verlässlich in mehr Rendite umwandeln?</li>
 <li>Was macht man mit einem langsamen Seitwärts-Crash wie 2022, bei dem beide Bremsen wenig helfen?</li>
 </ul>
 
 <div class="box dark" style="margin-top:6mm">
 <h3>Fazit</h3>
-<p>Die Kritik des Kollegen trifft zu: Mein Ansatz ist eine gehebelte Wette, keine klügere. Seine Lösung macht das Risiko kleiner, nimmt aber nach Steuern die Mehrrendite weg. Wer ruhig schlafen will, ist mit Vol-Targeting besser bedient. Wer mehr Endvermögen will, muss den Hebel und die großen Einbrüche aushalten. Ein vernünftiger Mittelweg bleibt, nur einen Teil des Depots in eine Hebel-Strategie zu stecken und den Rest im normalen ETF zu lassen.</p>
+<p>Ehrlich gesagt: Mein Ansatz ist eine gehebelte Wette, keine klügere. Vol-Targeting macht das Risiko kleiner, nimmt aber nach Steuern die Mehrrendite weg. Wer ruhig schlafen will, ist mit Vol-Targeting besser bedient. Wer mehr Endvermögen will, muss den Hebel und die großen Einbrüche aushalten. Ein vernünftiger Mittelweg bleibt, nur einen Teil des Depots in eine Hebel-Strategie zu stecken und den Rest im normalen ETF zu lassen.</p>
 </div>
-<p class="src" style="margin-top:5mm">Historischer Backtest mit synthetischen Hebel-ETFs (täglich neu gehebelt, Gebühr 0,90 % bei 2x und 0,95 % bei 3x, Finanzierung zum Geldmarktzins + 0,4 %), Cash zum Geldmarktzins, Signale am Schlusskurs und Handel am nächsten Schlusskurs. Vereinfachtes deutsches Steuermodell nach heutigem Recht, ohne Kirchensteuer und Freibetrag, Hebel-ETFs ohne Teilfreistellung, normaler ETF mit 30 % Teilfreistellung. Das Modell des Kollegen selbst wurde nicht ausgeführt, nur seine Grundidee vereinfacht nachgebaut. Keine Anlage- oder Steuerberatung. Stand der Daten: 11.12.2026.</p>
+<p class="src" style="margin-top:5mm">Historischer Backtest mit synthetischen Hebel-ETFs (täglich neu gehebelt, Gebühr 0,90 % bei 2x und 0,95 % bei 3x, Finanzierung zum Geldmarktzins + 0,4 %), Cash zum Geldmarktzins, Signale am Schlusskurs und Handel am nächsten Schlusskurs. Vereinfachtes deutsches Steuermodell nach heutigem Recht, ohne Kirchensteuer und Freibetrag, Hebel-ETFs ohne Teilfreistellung, normaler ETF mit 30 % Teilfreistellung. Vol-Targeting vereinfacht nachgebaut (ohne Marktphasen und Machine Learning). Keine Anlage- oder Steuerberatung. Stand der Daten: 11.12.2026.</p>
 </body></html>"""
-open("report/Ansatz_vs_Kollege.html", "w").write(doc)
+open("report/Risikobremsen.html", "w").write(doc)
 print("ok", len(doc))

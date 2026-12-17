@@ -11,7 +11,7 @@ grundlagen.py                 Kursdaten, Zinsen, Monatsenden, Krisen  ← alle a
    │
    └─ schritt3_kennzahlen.py          Herzstück: simuliere_strategie()  →  report/kpi.json …      →  bericht1_analyse.py
          └─ schritt4_steuern.py       + deutsches Steuermodell          →  report/tax_*.json     →  bericht2_steuern.py
-               └─ schritt5_risikobremsen.py  + DD-Stopp, Vol-Targeting  →  report/overlay.json   →  bericht3_vergleich_kollege.py
+               └─ schritt5_risikobremsen.py  + DD-Stopp, Vol-Targeting  →  report/overlay.json   →  bericht3_risikobremsen.py
 ```
 
 | Datei | Beantwortet die Frage | Ergebnis |
@@ -21,10 +21,10 @@ grundlagen.py                 Kursdaten, Zinsen, Monatsenden, Krisen  ← alle a
 | `schritt2_hebel_1x_bis_5x.py` | Bringt Hebel mit Trendfilter mehr Rendite? | Tabelle in der Konsole |
 | `schritt3_kennzahlen.py` | Wie gut sind 2x, 3x, 4x genau (Einbrüche, Krisen, Monte-Carlo, letzte Jahre)? | `report/kpi.json` u. a. |
 | `schritt4_steuern.py` | Was bleibt nach deutschen Steuern? | `report/tax_*.json` |
-| `schritt5_risikobremsen.py` | Helfen DD-Stopp oder Vol-Targeting (Ideen eines Kollegen)? | `report/overlay.json` |
+| `schritt5_risikobremsen.py` | Helfen DD-Stopp oder Vol-Targeting gegen große Einbrüche? | `report/overlay.json` |
 | `bericht1_analyse.py` | – | Bericht 1 (PDF) |
 | `bericht2_steuern.py` | – | Bericht 2 (PDF) |
-| `bericht3_vergleich_kollege.py` | – | Bericht 3 (PDF) |
+| `bericht3_risikobremsen.py` | – | Bericht 3 (PDF) |
 | `alles_neu_berechnen.sh` | – | Lädt fehlende Kursdaten, rechnet Schritt 3–5 neu und baut alle drei PDFs |
 
 Das Steuermodell selbst liegt in `../../../gemeinsam/steuer/aktien_etf.py` (Funktion `depot_nach_steuern`),

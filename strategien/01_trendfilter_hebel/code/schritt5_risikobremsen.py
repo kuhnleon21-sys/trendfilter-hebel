@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""SCHRITT 5 – Risiko-Bremsen: DD-Stopp und Vol-Targeting (Zahlen für Bericht 3, Vergleich mit den Ideen eines Kollegen)
+"""SCHRITT 5 – Risiko-Bremsen: DD-Stopp und Vol-Targeting (Zahlen für Bericht 3)
 
-Frage (Kritik eines Kollegen aus der Trading-Gruppe): Die 2x-Strategie hat kaum bessere Rendite pro Risiko als der ETF.
+Frage: Die 2x-Strategie hat kaum bessere Rendite pro Risiko als der ETF.
 Helfen zusätzliche Bremsen gegen große Verluste? Alle Regeln wurden vor dem Test festgelegt.
 
 Varianten:
@@ -15,10 +15,10 @@ Varianten:
           Angepasst am letzten Handelstag der Woche, wenn der Anteil um mehr als 0,125 abweicht;
           Trendwechsel werden sofort gehandelt.
   vt_ohne wie vt, aber ohne Trendfilter
-  vt1     Die Grundidee des Kollegen, vereinfacht (nicht sein Modell): nur 1x-ETF, kein Hebel, kein Trendfilter,
+  vt1     Vol-Targeting ohne Hebel, vereinfacht (ohne Marktphasen): nur 1x-ETF, kein Hebel, kein Trendfilter,
           Anteil = min(1, 15 % / Schwankung). Versteuert wie der normale ETF (30 % frei).
   vt3     wie vt, aber mit 3x-ETF (Gebühr 0,95 %) und höherem Ziel: Hebel = min(3, 35 % / Schwankung).
-          Prüft sein Argument „bessere Sharpe → mehr Hebel → mehr Rendite bei gleichem Risiko“.
+          Prüft das Argument „bessere Sharpe → mehr Hebel → mehr Rendite bei gleichem Risiko“.
 
 Kosten und Steuern:
   Hebel-ETF nachgebaut (Gebühr 0,90 % bei 2x, Finanzierung Zins + 0,4 %), Cash zum Geldmarktzins.
@@ -27,7 +27,7 @@ Kosten und Steuern:
   Vorabpauschale auf den ETF-Wert am Jahresanfang, am Ende alles verkauft. Der Hebel-ETF gilt als Swap-ETF
   (keine Teilfreistellung). Hier wird die Steuer selbst gerechnet, weil Vol-Targeting auch Teilverkäufe macht.
 
-Ergebnis: report/overlay.json  →  bericht3_vergleich_kollege.py
+Ergebnis: report/overlay.json  →  bericht3_risikobremsen.py
 
 Aufruf:  python3 schritt5_risikobremsen.py
 """
@@ -228,7 +228,7 @@ def kennzahlen(tage, verlauf, hebel_im_depot, trades):
 VARIANTEN = [("1x Kaufen & Halten", 1, "halten", 0.3), ("2x Filter (Basis)", 2, "basis", 0.0),
              ("2x Filter + DD-Stopp", 2, "ddstopp", 0.0), ("Vol-Targeting + Filter", 2, "vt", 0.0),
              ("Vol-Targeting ohne Filter", 2, "vt_ohne", 0.0),
-             ("Vol-Targeting ohne Hebel (Idee des Kollegen)", 1, "vt1", 0.3), ("Vol-Targeting + Filter bis 3x", 3, "vt3", 0.0)]
+             ("Vol-Targeting ohne Hebel", 1, "vt1", 0.3), ("Vol-Targeting + Filter bis 3x", 3, "vt3", 0.0)]
 
 if __name__ == "__main__":
     aus = dict(main=[], oos=[], crises=[], curve=[], roll=[])

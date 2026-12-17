@@ -37,8 +37,8 @@ Wie getestet wurde und wann ein Test als bestanden gilt: [`TESTREGELN.md`](../..
 
 - Vor Steuern schlägt 2x mit Filter den ETF deutlich, nach deutschen Steuern bleiben 2–3 Prozentpunkte pro Jahr.
 - Der Vorsprung entsteht fast nur in großen, langsamen Bärenmärkten (2000–2002, 2008). Seit 2020 lag die Strategie beim S&P 500 hinter dem ETF.
-- Die Sharpe Ratio ist kaum besser als beim ETF (Kritik eines Kollegen aus der Trading-Gruppe). Vol-Targeting verbessert das Risiko (Einbruch −35 % statt −55 %), bringt nach Steuern aber kaum Mehrrendite.
-- DD-Stopp (Vorschlag des Kollegen: raus, wenn der Index 12 % unter seinem 3-Monats-Hoch liegt): S&P 500 11,6 % statt 11,4 % nach Steuer (Overlay-Rechnung), Nasdaq 100 14,9 % statt 13,3 %. Sinnvoll, wenn ein Bot täglich prüft.
+- Die Sharpe Ratio ist kaum besser als beim ETF. Vol-Targeting verbessert das Risiko (Einbruch −35 % statt −55 %), bringt nach Steuern aber kaum Mehrrendite.
+- DD-Stopp (raus, wenn der Index 12 % unter seinem 3-Monats-Hoch liegt): S&P 500 11,6 % statt 11,4 % nach Steuer (Overlay-Rechnung), Nasdaq 100 14,9 % statt 13,3 %. Sinnvoll, wenn ein Bot täglich prüft.
 - 3x und 4x: mehr Rendite im Rückblick, aber Einbrüche bis −96 %. Nicht empfohlen.
 
 ## Ordner
@@ -47,15 +47,15 @@ Wie getestet wurde und wann ein Test als bestanden gilt: [`TESTREGELN.md`](../..
 |---|---|
 | `berichte/Trendfilter_Hebel_Analyse.pdf` | Erster Bericht: 2x/3x/4x vor Steuern (in der Trading-Gruppe geteilt) |
 | `berichte/Trendfilter_Hebel_nach_Steuern.pdf` | Zweiter Bericht: alles nach deutscher Besteuerung |
-| `berichte/Trendfilter_vs_Kollege_Vergleich.pdf` | Dritter Bericht: mein Ansatz gegenüber den Ideen eines Kollegen (DD-Stopp, Vol-Targeting) |
+| `berichte/Trendfilter_Risikobremsen.pdf` | Dritter Bericht: Trendfilter mit Risiko-Bremsen (DD-Stopp, Vol-Targeting) |
 | `code/LIESMICH.md` | **Wegweiser durch den Code**: welche Datei was macht, in welcher Reihenfolge |
 | `code/grundlagen.py` | Kursdaten, Zinsen, Monatsenden, Krisen für alle Schritte |
 | `code/schritt1_ideen_vergleich.py` | Erster Vergleich: Trendfilter, Donchian, Dual Momentum |
 | `code/schritt2_hebel_1x_bis_5x.py` | Erster Hebel-Test 1x–5x (Konsolenausgabe) |
 | `code/schritt3_kennzahlen.py` | Alle Kennzahlen für Bericht 1 → `code/report/*.json` |
 | `code/schritt4_steuern.py` | Nach deutschen Steuern → `code/report/tax_*.json` |
-| `code/schritt5_risikobremsen.py` | DD-Stopp und Vol-Targeting (bis 2x, bis 3x, ohne Hebel wie die Grundidee des Kollegen) → `code/report/overlay.json` |
-| `code/bericht1_analyse.py`, `code/bericht2_steuern.py`, `code/bericht3_vergleich_kollege.py` | Erzeugen die Berichte |
+| `code/schritt5_risikobremsen.py` | DD-Stopp und Vol-Targeting (bis 2x, bis 3x, ohne Hebel) → `code/report/overlay.json` |
+| `code/bericht1_analyse.py`, `code/bericht2_steuern.py`, `code/bericht3_risikobremsen.py` | Erzeugen die Berichte |
 | `code/alles_neu_berechnen.sh` | Rechnet alles neu und legt alle PDFs in `berichte/` |
 | `../../gemeinsam/daten/` | Tageskurse von Yahoo Finance (SPY, QQQ u. a., ^IRX für Zinsen). Nicht im Repo, werden mit `lade_kursdaten.py` geladen |
 
