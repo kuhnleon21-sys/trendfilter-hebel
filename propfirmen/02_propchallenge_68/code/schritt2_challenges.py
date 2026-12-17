@@ -4,7 +4,7 @@
 100 Challenges, gleich verteilt gestartet von 2006 bis ein Jahr vor Datenende (etwa alle 10 Wochen).
 Jede läuft für sich auf den echten Kursen, bis sie bestanden oder durchgefallen ist:
     Ziel +10 %, Gesamtlimit −10 % (fest ab Start oder trailing ab Höchststand), Tageslimit −5 %,
-    ohne Hebel, ohne Zeitlimit, ohne Steuern. Kosten 0 % und zur Sicherheit 0,02 % je Seite.
+    Hebel siehe HEBEL, ohne Zeitlimit, ohne Steuern, kein Zins auf freies Geld. Kosten 0 % und zur Sicherheit 0,02 % je Seite.
 Achtung: Die Starts überlappen und teilen dieselbe Kursgeschichte, es sind keine 100 unabhängigen Versuche.
 Ergebnis: report/challenges.json
 """
@@ -13,9 +13,10 @@ import json
 import numpy as np
 import pandas as pd
 
-from grundlagen import ERSTER_TAG, LETZTER_TAG, simuliere
+from grundlagen import ERSTER_TAG, LETZTER_TAG, TAGE, simuliere, halten_aktien, halten_spy, kennzahlen
 
 ZIEL, LIMIT, TAGESLIMIT, ANZAHL = 0.10, 0.10, 0.05, 100
+HEBEL = 1.5   # Größe je Aktie = Konto / 5 × HEBEL (1,0 = 20 % je Aktie)
 
 
 def challenge(depot, start, trailing):
@@ -35,9 +36,9 @@ def challenge(depot, start, trailing):
 
 
 if __name__ == "__main__":
-    ergebnis = {"regeln": {"ziel": ZIEL, "limit": LIMIT, "tageslimit": TAGESLIMIT, "anzahl": ANZAHL}, "laeufe": {}}
+    ergebnis = {"regeln": {"ziel": ZIEL, "limit": LIMIT, "tageslimit": TAGESLIMIT, "anzahl": ANZAHL, "hebel": HEBEL}, "laeufe": {}}
     for kosten in (0.0, 0.0002):
-        depot = simuliere(ERSTER_TAG, LETZTER_TAG, kosten, False)
+        depot = simuliere(ERSTER_TAG, LETZTER_TAG, kosten, False, hebel=HEBEL, zins=False)
         moegliche = depot.index[depot.index <= LETZTER_TAG - pd.Timedelta(days=365)]
         starts = [moegliche[int(i)] for i in np.linspace(0, len(moegliche) - 1, ANZAHL)]
         for trailing in (False, True):
@@ -58,7 +59,16 @@ if __name__ == "__main__":
             print("%-22s bestanden %3d  durchgefallen %3d  offen %d  Median %3.0f Tage"
                   % (name, len(ok), ergebnis["laeufe"][name]["durchgefallen"], ergebnis["laeufe"][name]["offen"],
                      np.median(ok)))
-        if kosten == 0.0:   # Depotverlauf (wöchentlich) für das Diagramm im Bericht
+        if kosten == 0.0:   # Depotverlauf (wöchentlich) für das Diagramm im Bericht und Vergleich mit Kaufen und Halten
+            a, b = ERSTER_TAG, LETZTER_TAG
+            schnitt = TAGE[TAGE >= a][int(len(TAGE[TAGE >= a]) * 0.8)]
+            ergebnis["vergleich"] = {"gesamt": {"Strategie": kennzahlen(depot), "Halten SPY": kennzahlen(halten_spy(a, b, 0.0, False)),
+                                                "Halten 22 Aktien": kennzahlen(halten_aktien(a, b, 0.0, False))},
+                                     "letzte 20 %": {"von": str(schnitt.date()),
+                                                     "Strategie": kennzahlen(simuliere(schnitt, b, 0.0, False, hebel=HEBEL, zins=False)),
+                                                     "Halten SPY": kennzahlen(halten_spy(schnitt, b, 0.0, False)),
+                                                     "Halten 22 Aktien": kennzahlen(halten_aktien(schnitt, b, 0.0, False))}}
             w = depot.resample("W-FRI").last().dropna()
             ergebnis["depot"] = {"datum": [str(d.date()) for d in w.index], "wert": [round(float(x), 2) for x in w.values]}
+    ergebnis["daten_bis"] = str(LETZTER_TAG.date())
     json.dump(ergebnis, open("report/challenges.json", "w"), indent=1)

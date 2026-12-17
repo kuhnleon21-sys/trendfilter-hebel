@@ -1,4 +1,4 @@
-"""Grundlagen für Prop 01: Kursdaten, Signale der Strategie und die Tag-für-Tag-Simulation.
+"""Grundlagen der Prop-Varianten (Propchallenge 91 % / 68 %): Kursdaten, Signale der Strategie und die Tag-für-Tag-Simulation.
 
 Die Strategie stammt aus einer ersten Version als Jupyter-Notebook. Die Signale sind hier genau
 nachgebaut, nur die Simulation folgt den Testregeln des Repos (TESTREGELN.md):
@@ -141,16 +141,19 @@ ERSTER_TAG = SPY_ADJ.dropna().index[0]
 LETZTER_TAG = TAGE[-1]
 
 
-def simuliere(von, bis, kosten, steuer):
-    """Depotverlauf (Start 10.000 €) Tag für Tag: Kauf Mo-Schluss, Verkauf Fr-Schluss, Cash mit Geldmarktzins.
-    steuer=True: 26,375 % auf Aktiengewinne (Aktien-Verlusttopf) und Zinsen, jeweils zum Jahresende."""
+def simuliere(von, bis, kosten, steuer, hebel=1.0, zins=True):
+    """Depotverlauf (Start 10.000 €) Tag für Tag: Kauf Mo-Schluss, Verkauf Fr-Schluss.
+    steuer=True: 26,375 % auf Aktiengewinne (Aktien-Verlusttopf) und Zinsen, jeweils zum Jahresende.
+    hebel:       Größe je Aktie = Konto / 5 × hebel (1,0 = 20 % je Aktie, 2,0 = 40 %).
+    zins=True:   Cash bekommt den Geldmarktzins (eigenes Depot). Im Prop-Konto gibt es keinen Zins (zins=False);
+                 geliehenes Geld kostet dann ebenfalls nichts (Finanzierung steckt in den Kosten-Varianten)."""
     tage = TAGE[(TAGE >= von) & (TAGE <= bis)]
     cash, pos, einstand, verkauf_am = STARTKAPITAL, {}, {}, None
     g_aktien = g_zins = topf = 0.0
     werte, vorher = [], tage[0]
     for i, d in enumerate(tage):
         if i:
-            z = (1 + ZINS.loc[vorher]) ** ((d - vorher).days / 365) - 1
+            z = (1 + ZINS.loc[vorher]) ** ((d - vorher).days / 365) - 1 if zins else 0.0
             g_zins += cash * z
             cash *= 1 + z
             for t in pos:
@@ -168,7 +171,7 @@ def simuliere(von, bis, kosten, steuer):
             for t in wahl:
                 if np.isnan(ADJ_F.loc[d, t]):
                     continue
-                betrag = depot / MAX_AKTIEN
+                betrag = depot / MAX_AKTIEN * hebel
                 cash -= betrag
                 pos[t], einstand[t] = betrag * (1 - kosten), betrag
             verkauf_am = fr

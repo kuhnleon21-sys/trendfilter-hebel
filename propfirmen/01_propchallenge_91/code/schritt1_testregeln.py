@@ -3,7 +3,7 @@
 
 Zwei Fälle:
   • Eigenes Depot: 0,1 % Kosten je Kauf/Verkauf, deutsche Steuern (Regeln wie für jede Strategie)
-  • Prop Firm:     keine Kommission und keine Steuer pro Trade. Zur Sicherheit auch mit 0,02 % und 0,05 %
+  • Prop Firm:     keine Kommission, keine Steuer pro Trade und kein Zins auf freies Geld. Zur Sicherheit auch mit 0,02 % und 0,05 %
                    je Seite gerechnet (Spreads und Übernachtgebühren bei CFDs)
 
 Je Fall: Kennzahlen 2006–2026, erste 80 % / letzte 20 %, Krisen, alle 10-Jahres-Zeiträume.
@@ -17,17 +17,19 @@ import pandas as pd
 
 from grundlagen import (ERSTER_TAG, LETZTER_TAG, TAGE, KRISEN, WOCHEN, simuliere, halten_aktien, halten_spy, kennzahlen)
 
-FAELLE = {"Eigenes Depot (0,1 % Kosten, mit Steuern)": (0.001, True),
-          "Prop Firm, ohne Kosten": (0.0, False),
-          "Prop Firm, 0,02 % Kosten": (0.0002, False),
-          "Prop Firm, 0,05 % Kosten": (0.0005, False)}
-VARIANTEN = {"Strategie": simuliere, "Halten 22 Aktien": halten_aktien, "Halten SPY": halten_spy}
+# Fall: (Kosten je Seite, Steuern, Zins auf Cash). Im Prop-Konto gibt es keinen Zins auf freies Geld.
+FAELLE = {"Eigenes Depot (0,1 % Kosten, mit Steuern)": (0.001, True, True),
+          "Prop Firm, ohne Kosten": (0.0, False, False),
+          "Prop Firm, 0,02 % Kosten": (0.0002, False, False),
+          "Prop Firm, 0,05 % Kosten": (0.0005, False, False)}
 
 
 def rechne(fall):
-    kosten, steuer = FAELLE[fall]
+    kosten, steuer, zins = FAELLE[fall]
+    VARIANTEN = {"Strategie": lambda v, b, k, s: simuliere(v, b, k, s, zins=zins),
+                 "Halten 22 Aktien": halten_aktien, "Halten SPY": halten_spy}
     a, b = ERSTER_TAG, LETZTER_TAG
-    erg = {"kosten": kosten, "steuer": steuer}
+    erg = {"kosten": kosten, "steuer": steuer, "zins_auf_cash": zins}
     voll = {n: f(a, b, kosten, steuer) for n, f in VARIANTEN.items()}
     erg["gesamt"] = {n: kennzahlen(w) for n, w in voll.items()}
     schnitt = TAGE[TAGE >= a][int(len(TAGE[TAGE >= a]) * 0.8)]

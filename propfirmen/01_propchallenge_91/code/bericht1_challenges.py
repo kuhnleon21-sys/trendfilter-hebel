@@ -16,14 +16,18 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import pfade  # noqa: E402
 
 C = json.load(open("report/challenges.json"))
-R = json.load(open("report/testregeln.json"))
+R = json.load(open("report/testregeln.json")) if os.path.exists("report/testregeln.json") else None
+HV = json.load(open("report/hebel_vergleich.json")) if os.path.exists("report/hebel_vergleich.json") else None
 css = "\n" + open(pfade.STIL_CSS).read()
 e = html.escape
 INK, ACC, GOOD, BAD, MUTED, LINE = "#14213D", "#E07A2F", "#2E7D4F", "#B23A3A", "#6B7384", "#DDD6C8"
 FEST, TRAIL = C["laeufe"]["kosten 0.0, fest"], C["laeufe"]["kosten 0.0, trailing"]
 FEST2, TRAIL2 = C["laeufe"]["kosten 0.0002, fest"], C["laeufe"]["kosten 0.0002, trailing"]
-PROP = R["faelle"]["Prop Firm, ohne Kosten"]
-DEPOT = R["faelle"]["Eigenes Depot (0,1 % Kosten, mit Steuern)"]
+V = C["vergleich"]
+DEPOT = R["faelle"]["Eigenes Depot (0,1 % Kosten, mit Steuern)"] if R else None
+H = C["regeln"]["hebel"]
+HEBEL_TXT = "ohne Hebel" if H == 1 else "mit %s-fachem Hebel" % ("%g" % H).replace(".", ",")
+JE_AKTIE = ("%g" % (20 * H)).replace(".", ",") + " %"
 
 
 def pct(v, d=1, sign=False):
@@ -66,7 +70,7 @@ def depot_chart(h=190):
     """Depotverlauf der Strategie (ohne Kosten und Steuern), wöchentlich."""
     T, B = 10, h - 24
     werte = C["depot"]["wert"]
-    y1 = 80000
+    y1 = int(-(-max(werte) * 1.05 // 20000) * 20000)
     ys = lambda v: B - v / y1 * (B - T)
     out = ['<svg viewBox="0 0 %d %d" width="100%%">' % (W, h)]
     for v in range(0, y1 + 1, 20000):
@@ -146,23 +150,46 @@ def ergebnis_tabelle():
 
 
 def kontext_tabelle():
-    g, t = PROP["gesamt"], PROP["teile"]["letzte 20 %"]
+    g, t = V["gesamt"], V["letzte 20 %"]
     zeilen = [("Rendite pro Jahr 2006–2026", pct(g["Strategie"]["cagr"]), pct(g["Halten SPY"]["cagr"]), pct(g["Halten 22 Aktien"]["cagr"])),
               ("Größter Einbruch", pct(g["Strategie"]["mdd"], 0), pct(g["Halten SPY"]["mdd"], 0), pct(g["Halten 22 Aktien"]["mdd"], 0)),
               ("Sharpe (Rendite / Schwankung)", zahl(g["Strategie"]["sharpe"]), zahl(g["Halten SPY"]["sharpe"]), zahl(g["Halten 22 Aktien"]["sharpe"])),
               ("Letzte 20 %% (ab %s) pro Jahr" % D(t["von"]).strftime("%m/%Y"), pct(t["Strategie"]["cagr"]), pct(t["Halten SPY"]["cagr"]), pct(t["Halten 22 Aktien"]["cagr"]))]
-    return ('<table><tr><th class="l">Ohne Kosten und Steuern</th><th>Strategie</th><th>SPY halten</th><th>22 Aktien halten</th></tr>'
+    return ('<table><tr><th class="l">Ohne Kosten und Steuern, ohne Zins auf Cash</th><th>Strategie</th><th>SPY halten</th><th>22 Aktien halten</th></tr>'
             + "".join('<tr><td class="l">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % z for z in zeilen) + "</table>")
 
 
 fehl_jahre = sorted({D(c["start"]).year for c in FEST["challenges"] if c["ergebnis"] == "durchgefallen"})
 q = FEST["tage_quantile"]
-stand = D(R["zeitraum"][1]).strftime("%d.%m.%Y")
+stand = D(C["daten_bis"]).strftime("%d.%m.%Y")
+fehl_satz = ("Die Fehlschläge häufen sich bei Starts in %s, also in wenigen schwachen Marktphasen." % ", ".join(str(j) for j in fehl_jahre)) if len(fehl_jahre) <= 8 else (
+    "Die Fehlschläge verteilen sich über fast alle Jahre (Starts in %d verschiedenen Jahren): Mit Hebel reicht oft schon eine normale schlechte Woche." % len(fehl_jahre))
+n30 = FEST["bestanden_bis_tag"]["30"]
+satz30 = "In 30 Tagen war keine einzige fertig." if n30 == 0 else "In 30 Tagen waren %d fertig." % n30
+antwort = "sehr oft, aber langsam." if H == 1 else "seltener als ohne Hebel, dafür deutlich schneller."
+markt = ("Bei der reinen Rendite liegt die Strategie dagegen hinter dem Markt, besonders in den letzten Jahren." if V["gesamt"]["Strategie"]["cagr"] < V["gesamt"]["Halten SPY"]["cagr"]
+         else "Mit Hebel liegt sie bei der Rendite über dem SPY, aber mit deutlich größeren Einbrüchen als ohne Hebel.")
+fazit = ("Für eine Prop Firm <b>ohne Zeitlimit</b> ist die Strategie interessant: Sie reißt das 10-%%-Limit selten, weil sie in Krisen meist in Cash ist (%d von 100 Challenges bestanden). Für Firmen mit 30 bis 90 Tagen Zeit ist sie zu langsam. Mit Hebel wird sie schneller, aber die Quote sinkt (siehe Variante „Propchallenge 68 %%“). Nächster sinnvoller Schritt: Papierhandel mit den genauen Regeln der gewählten Firma." % FEST["bestanden"]) if H == 1 else (
+         "Der Hebel verkürzt die Zeit bis zum Ziel (Median) von %s auf %s Tage, kostet aber Erfolgsquote: %d statt %d von 100 Challenges bestanden. Die meisten zusätzlichen Fehlschläge kommen vom <b>Tageslimit</b>: Mit %s je Aktie reicht ein schlechter Tag. Sinnvoll für Firmen mit Zeitlimit von etwa 90 Tagen oder wenn eine schnelle Wiederholung billig ist. Ohne Zeitlimit ist die Variante ohne Hebel besser." % (zahl(HV["stufen"][0]["median"], 0), zahl(q["50"], 0), FEST["bestanden"], HV["stufen"][0]["bestanden"], JE_AKTIE))
+
+
+depot_satz = ("<p>Zum Vergleich nach den normalen Testregeln des Repos (eigenes Depot, 0,1 %% Kosten, deutsche Steuern, Zins auf Cash): nur %s pro Jahr, Test nicht bestanden. Die wöchentliche Umschichtung kostet dort zu viel.</p>" % pct(DEPOT["gesamt"]["Strategie"]["cagr"])) if DEPOT else ""
+
+
+def hebel_tabelle():
+    zeilen = "".join('<tr%s><td class="l">%sx (%s je Aktie)</td><td>%s</td><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%d</td><td>%d</td></tr>' % (
+        ' class="hl"' if z["hebel"] == H else "", ("%g" % z["hebel"]).replace(".", ","), ("%g" % (20 * z["hebel"])).replace(".", ",") + " %",
+        pct(z["cagr"]), pct(z["mdd"], 0), z["bestanden"], z["tageslimit"], zahl(z["median"], 0), z["bis_60"], z["bis_90"]) for z in HV["stufen"])
+    return ('<table><tr><th class="l">Hebel</th><th>Rendite pro Jahr</th><th>Größter Einbruch</th><th>Bestanden (fest)</th>'
+            '<th>Gescheitert am Tageslimit</th><th>Median Tage</th><th>In 60 Tagen</th><th>In 90 Tagen</th></tr>' + zeilen + "</table>")
+
+
+hebel_abschnitt = ("<h2>Warum gerade dieser Hebel?</h2><p>Mehr Hebel macht die Challenge schneller, aber jeder Schritt nach oben kostet Erfolgsquote, vor allem durch das Tageslimit von −5 %%. Alle Stufen ohne Kosten, festes Limit:</p>%s" % hebel_tabelle()) if HV else ""
 
 doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>100 Prop-Challenges</title><style>{css}</style></head><body>
-<p class="eyebrow">Prop Firms · 01 Momentum-Wochenstrategie · Backtest</p>
-<h1>100 Prop-Challenges mit der Momentum-Wochenstrategie</h1>
-<p class="lede">Wie oft hätte die Strategie seit 2006 eine typische Prop-Challenge bestanden, und wie lange hätte es gedauert? Antwort: <b>sehr oft, aber langsam.</b> Mit festem Verlustlimit wären {FEST['bestanden']} von 100 Challenges bestanden worden, die Hälfte brauchte aber rund {monate(q['50'])}. In 30 Tagen war keine einzige fertig.</p>
+<p class="eyebrow">Prop Firms · Propchallenge {FEST['bestanden']} % · Backtest</p>
+<h1>100 Prop-Challenges mit der Momentum-Wochenstrategie {HEBEL_TXT}</h1>
+<p class="lede">Wie oft hätte die Strategie seit 2006 eine typische Prop-Challenge bestanden, und wie lange hätte es gedauert? Antwort: <b>{antwort}</b> Mit festem Verlustlimit wären {FEST['bestanden']} von 100 Challenges bestanden worden; die Hälfte der bestandenen brauchte rund {monate(q['50'])}. {satz30}</p>
 
 <div class="box dark"><div class="big" style="justify-content:space-between;gap:6mm">
 <div><p>Bestanden, festes Limit</p><div class="num a" style="white-space:nowrap;font-size:26pt">{FEST['bestanden']} / 100</div></div>
@@ -173,19 +200,19 @@ doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>100 
 
 <h2>So wurde getestet</h2>
 <div class="grid">
-<div class="card"><h3>Strategie</h3><p>Jeden Montag bis zu 5 von 22 Aktien kaufen, am Freitag verkaufen. Nur wenn der SPY über seinem 50-Tage-Durchschnitt (EMA50) liegt und die Aktie Momentum hat und am Montag höher eröffnet. Auswahl über ein Ranking aus 4 Faktoren, je Aktie 20 % des Kontos.</p></div>
-<div class="card"><h3>Challenge-Regeln</h3><p>Ziel <b>+10 %</b>. Verlustlimit <b>−10 %</b>, entweder fest ab Startwert oder trailing ab dem bisher höchsten Kontostand. Tageslimit <b>−5 %</b>. Ohne Hebel, ohne Zeitlimit.</p></div>
+<div class="card"><h3>Strategie</h3><p>Jeden Montag bis zu 5 von 22 Aktien kaufen, am Freitag verkaufen. Nur wenn der SPY über seinem 50-Tage-Durchschnitt (EMA50) liegt und die Aktie Momentum hat und am Montag höher eröffnet. Auswahl über ein Ranking aus 4 Faktoren, je Aktie {JE_AKTIE} des Kontos.</p></div>
+<div class="card"><h3>Challenge-Regeln</h3><p>Ziel <b>+10 %</b>. Verlustlimit <b>−10 %</b>, entweder fest ab Startwert oder trailing ab dem bisher höchsten Kontostand. Tageslimit <b>−5 %</b>. {HEBEL_TXT.capitalize()}, ohne Zeitlimit, kein Zins auf freies Geld.</p></div>
 <div class="card"><h3>100 Starts</h3><p>Etwa alle 10 Wochen startet eine neue Challenge (2006 bis Ende 2025) und läuft für sich auf den echten Kursen, bis sie bestanden oder durchgefallen ist. Ohne Kosten und Steuern; zur Probe auch mit 0,02 % je Kauf und Verkauf.</p></div>
 </div>
 
 <h2>Alle 100 Challenges auf der Zeitachse</h2>
-<p>Oben das Konto der Strategie (Start 10.000 €, ohne Kosten). Darunter jede Challenge als Balken vom Start bis zum Ende. Die Fehlschläge häufen sich bei Starts in {", ".join(str(j) for j in fehl_jahre)}, also in wenigen schwachen Marktphasen.</p>
+<p>Oben das Konto der Strategie (Start 10.000 €, ohne Kosten). Darunter jede Challenge als Balken vom Start bis zum Ende. {fehl_satz}</p>
 <figure>{depot_chart()}{zeitstrahl(FEST)}
 <div class="legend"><span><i style="background:{GOOD}"></i>bestanden ({FEST['bestanden']})</span><span><i style="background:{BAD}"></i>✕ durchgefallen ({FEST['durchgefallen']})</span><span>festes Limit, ohne Kosten · Challenge Nr. 1 oben</span></div>
 <figcaption>Kurze Balken: Ziel schnell erreicht. Lange Balken: Die Challenge hing über ein Jahr fest.</figcaption></figure>
 
 <h2>Wie lange bis zum Ziel?</h2>
-<p>Die Kurve zählt, wie viele der 100 Challenges bis zu einem Tag bestanden waren. Bis zu den üblichen Zeitlimits von 30 bis 90 Tagen kommen nur wenige ins Ziel: {FEST['bestanden_bis_tag']['60']} in 60 Tagen, {FEST['bestanden_bis_tag']['90']} in 90 Tagen.</p>
+<p>Die Kurve zählt, wie viele der 100 Challenges bis zu einem Tag bestanden waren. Bis zu den üblichen Zeitlimits von 30 bis 90 Tagen kommen {FEST['bestanden_bis_tag']['30']} in 30 Tagen, {FEST['bestanden_bis_tag']['60']} in 60 Tagen und {FEST['bestanden_bis_tag']['90']} in 90 Tagen ins Ziel.</p>
 <figure>{kurve()}
 <div class="legend"><span><i style="background:{INK}"></i>festes Limit</span><span><i style="background:{ACC}"></i>trailing Limit</span><span>ohne Kosten</span></div></figure>
 
@@ -195,8 +222,8 @@ doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>100 
 
 <h2>Die Strategie im Vergleich</h2>
 {kontext_tabelle()}
-<p>Im Prop-Konto zählt, das Verlustlimit nicht zu reißen. Hier ist die Strategie klar besser als Kaufen und Halten: Der SPY wäre 2008 um mehr als die Hälfte gefallen und hätte jedes Limit gerissen. Bei der reinen Rendite liegt die Strategie dagegen hinter dem Markt, besonders in den letzten Jahren.</p>
-<p>Zum Vergleich nach den normalen Testregeln des Repos (eigenes Depot, 0,1 % Kosten, deutsche Steuern): nur {pct(DEPOT['gesamt']['Strategie']['cagr'])} pro Jahr, Test nicht bestanden. Die wöchentliche Umschichtung kostet dort zu viel.</p>
+<p>Im Prop-Konto zählt, das Verlustlimit nicht zu reißen. Hier ist die Strategie klar besser als Kaufen und Halten: Der SPY wäre 2008 um mehr als die Hälfte gefallen und hätte jedes Limit gerissen. {markt}</p>
+{depot_satz}{hebel_abschnitt}
 
 <h2>Was der Test nicht zeigt</h2>
 <div class="grid two">
@@ -207,7 +234,7 @@ doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>100 
 </div>
 
 <div class="box dark" style="margin-top:6mm"><h3>Fazit</h3>
-<p>Für eine Prop Firm <b>ohne Zeitlimit</b> ist die Strategie interessant: Sie reißt das 10-%-Limit selten, weil sie in Krisen meist in Cash ist ({FEST['bestanden']} von 100 Challenges bestanden). Für Firmen mit 30 bis 90 Tagen Zeit ist sie zu langsam. Mit Hebel würde sie schneller, aber dann wachsen auch die Einbrüche mit, und die Quote sinkt. Nächster sinnvoller Schritt: Papierhandel mit den genauen Regeln der gewählten Firma.</p></div>
+<p>{fazit}</p></div>
 <p class="src" style="margin-top:5mm">Historischer Backtest mit Tageskursen von Yahoo Finance (dividendenbereinigt), Kauf am Montagsschluss, Verkauf am Freitagsschluss. Daten bis {stand}. Keine Anlage- oder Steuerberatung. Backtests zeigen die Vergangenheit, nicht die Zukunft.</p>
 </body></html>"""
 
