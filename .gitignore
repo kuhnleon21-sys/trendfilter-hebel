@@ -4,3 +4,5 @@ strategien/*/code/report/*.html
 # Rohdaten der verworfenen Intraday-Tests sind groß und lassen sich neu laden
 verworfen/**/data/
 verworfen/vwap/qqq_*.json
+# Kursdaten von Yahoo werden nicht weitergegeben, sondern mit gemeinsam/daten/lade_kursdaten.py geladen
+gemeinsam/daten/**/*.json

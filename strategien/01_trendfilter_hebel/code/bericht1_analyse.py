@@ -7,7 +7,7 @@ und schreibt report/Trendfilter_Hebel_Analyse.html. Daraus macht render_pdf.js d
 Aufbau dieser Datei:
   1. Zahlen laden und kleine Helfer (k, mc, pct, usd) zum Nachschlagen und Formatieren
   2. Diagramme und Tabellen als HTML/SVG (line_chart, kpi_table, crisis_table, year_heat, mc_table …)
-  3. Der Berichtstext als großer HTML-Block (doc = f"""...""") – hier steht, was im PDF zu lesen ist
+  3. Der Berichtstext als großer HTML-Block (die Variable doc, ein f-String) – hier steht, was im PDF zu lesen ist
 
 Aufruf:  python3 bericht1_analyse.py
 """

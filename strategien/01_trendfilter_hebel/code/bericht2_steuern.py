@@ -7,7 +7,7 @@ Daraus macht render_pdf.js das PDF in ../berichte/.
 Aufbau dieser Datei:
   1. Zahlen laden, Namen und Farben der Varianten, Helfer zum Formatieren (pct, pp, eur)
   2. Diagramme und Tabellen (main_table, bars, curve, roll_chart, oos_table, allow_table, mix_table)
-  3. Der Berichtstext als großer HTML-Block (doc = f"""...""")
+  3. Der Berichtstext als großer HTML-Block (die Variable doc, ein f-String)
 
 Aufruf:  python3 bericht2_steuern.py
 """
