@@ -13,6 +13,7 @@ Meine Suche nach Strategien, die nach Kosten und deutschen Steuern **mehr bringe
 | 📄 Bericht 3: Trendfilter mit Risiko-Bremsen (DD-Stopp, Vol-Targeting) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Risikobremsen.pdf) |
 | 🏦 **Prop Firms** (drei Varianten: Propchallenge 91 %, 88 % und 68 %) | [Übersicht](propfirmen/LIESMICH.md) · [PDF 91 %](propfirmen/01_propchallenge_91/berichte/Prop_Challenges_100.pdf) · [PDF 88 %](propfirmen/03_propchallenge_88/berichte/Prop_Challenges_100_Hebel_1_25.pdf) · [PDF 68 %](propfirmen/02_propchallenge_68/berichte/Prop_Challenges_100_Hebel_1_5.pdf) |
 | 🏦 **Prop Firms: FTMO-Nachtest** (separat: die drei Varianten unter FTMO-2-Step-Regeln) | [Ergebnisse](propfirmen/ftmo_realistisch/LIESMICH.md) |
+| 🏦 **Prop Firms: Papierhandel** (Propchallenge 91 %: Kaufliste jeden Montag, Tagebuch, Abbruchregel) | [Anleitung](propfirmen/papierhandel/LIESMICH.md) |
 | 💻 **Code verstehen** (welche Datei was macht, in welcher Reihenfolge) | [Wegweiser](strategien/01_trendfilter_hebel/code/LIESMICH.md) |
 | ❌ Was nicht funktioniert hat und warum | [Verworfen](verworfen/LIESMICH.md) |
 | 🧰 Gemeinsame Daten, Steuermodell, Vorlage für neue Strategien | [Gemeinsam](gemeinsam/LIESMICH.md) |

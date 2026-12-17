@@ -30,3 +30,7 @@ Zum Vergleich wird jede Strategie zusätzlich nach den normalen Regeln (eigenes 
 ## Separat: FTMO-Nachtest
 
 Die Varianten oben stammen aus dem vereinfachten Challenge-Test. Ein getrennter Nachtest spielt dieselben Signale unter den Regeln von FTMO 2-Step durch (beide Phasen, Tageslimit ab Saldo um Mitternacht, Verlust während des Tages, Übernachtgebühren, Wechselkurs): [FTMO-realistisch](ftmo_realistisch/LIESMICH.md).
+
+## Papierhandel
+
+Vor der ersten echten Challenge: 8 bis 12 Wochen Propchallenge 91 % auf einem Demo-Konto, mit Kaufliste, Tagebuch und Abbruchregel: [Papierhandel](papierhandel/LIESMICH.md).

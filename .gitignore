@@ -9,3 +9,6 @@ gemeinsam/daten/**/*.json
 
 # Prop-Firm-Berichte: HTML wird aus dem Code gebaut
 propfirmen/*/code/report/*.html
+
+# Papierhandel: Tagebuch mit Kontodaten bleibt lokal
+propfirmen/papierhandel/journal/
