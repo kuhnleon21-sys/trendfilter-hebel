@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HIER, "..", "..", "01_propchallenge_91", "code"))
+sys.path.insert(0, os.path.join(HIER, "..", "..", "01_propchallenge_53", "code"))
 import grundlagen as G  # noqa: E402  (Signale und Kurse wie in den drei Varianten)
 import pfade  # noqa: E402
 from daten_laden import lade  # noqa: E402

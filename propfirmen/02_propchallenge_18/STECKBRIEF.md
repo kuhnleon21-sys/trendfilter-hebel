@@ -1,24 +1,24 @@
-# Propchallenge 68 % · Momentum-Wochenstrategie mit 1,5-fachem Hebel
+# Propchallenge 18 % · Momentum-Wochenstrategie mit 1,5-fachem Hebel
 
-> ⚠️ **Nachtest unter FTMO-Regeln (Dezember 2026):** Die Quote im Namen stammt aus dem vereinfachten Test (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **18 von 100 (streng: 6). Unter FTMO-Regeln ist 1x klar besser.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+> ⚠️ **Der Name nennt die Quote unter FTMO-Regeln** (Nachtest Dezember 2026). Bis dahin hieß die Variante „Propchallenge 68 %“ nach dem vereinfachten Test weiter unten (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **18 von 100 (streng: 6). Unter FTMO-Regeln ist 1x klar besser.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
 
 | | |
 |---|---|
-| **Status** | 🔬 Backtest fertig. Im FTMO-Nachtest nur 18 von 100; [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md) ist besser |
-| **Variante** | Gleiche Regeln wie Propchallenge 91 %, nur **1,5x Hebel: 30 % des Kontos je Aktie** (bis 150 % investiert) |
+| **Status** | 🔬 Backtest fertig. Im FTMO-Nachtest nur 18 von 100; [Propchallenge 53 %](../01_propchallenge_53/STECKBRIEF.md) ist besser |
+| **Variante** | Gleiche Regeln wie Propchallenge 53 %, nur **1,5x Hebel: 30 % des Kontos je Aktie** (bis 150 % investiert) |
 | **Markt** | 22 US- und EU-Einzelaktien, als CFDs im Prop-Konto |
-| **Vergleichsmaßstab** | Propchallenge 91 % (ohne Hebel); Kaufen und Halten der 22 Aktien und des SPY |
+| **Vergleichsmaßstab** | Propchallenge 53 % (ohne Hebel); Kaufen und Halten der 22 Aktien und des SPY |
 | **Steuermodell** | keins pro Trade (Auszahlungen sind trotzdem steuerpflichtig) |
 | **Handel** | Jede Woche: Kauf Montag, Verkauf Freitag |
 | **Begonnen** | Dezember 2026 |
 
 ## Idee in einem Satz
 
-Die Strategie aus Propchallenge 91 % ist zuverlässig, aber langsam (Median 224 Tage bis +10 %). Mit etwas Hebel soll das Ziel schneller erreicht werden, ohne die Erfolgsquote zu sehr zu senken.
+Die Strategie aus Propchallenge 53 % ist zuverlässig, aber langsam (Median 224 Tage bis +10 %). Mit etwas Hebel soll das Ziel schneller erreicht werden, ohne die Erfolgsquote zu sehr zu senken.
 
 ## Regeln
 
-Wie in [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md), mit einer Änderung: **je Aktie 30 % statt 20 % des Kontos.** Bei 5 Aktien sind also 150 % des Kontos investiert.
+Wie in [Propchallenge 53 %](../01_propchallenge_53/STECKBRIEF.md), mit einer Änderung: **je Aktie 30 % statt 20 % des Kontos.** Bei 5 Aktien sind also 150 % des Kontos investiert.
 
 Der Hebel 1,5x wurde **nach** dem Vergleich der Stufen 1x bis 3x gewählt (Tabelle unten). Das ist eine Auswahl im Rückblick (Testregel 1): Die Quote von 68 % ist darum eher zu gut als zu schlecht.
 
@@ -56,8 +56,8 @@ Bericht: [Prop_Challenges_100_Hebel_1_5.pdf](berichte/Prop_Challenges_100_Hebel_
 - **Am Tageslimit:** 17 der 32 Fehlschläge kommen von einem einzigen Tag mit mehr als −5 %. Mit 30 % je Aktie reicht ein Kurssturz bei zwei Positionen.
 - **Fehlschläge über fast alle Jahre verteilt**, nicht nur in Krisen: Eine normale schlechte Woche genügt.
 - **Finanzierung:** Geliehenes Geld kostet im Test nichts. Bei CFDs zahlt man für die Übernachtung; mit Hebel wiegt das schwerer.
-- Wie bei Propchallenge 91 %: Aktienliste im Nachhinein gewählt, die 100 Challenges überlappen, die Live-Zelle im Notebook muss erst an den Backtest angeglichen werden.
+- Wie bei Propchallenge 53 %: Aktienliste im Nachhinein gewählt, die 100 Challenges überlappen, die Live-Zelle im Notebook muss erst an den Backtest angeglichen werden.
 
 ## Entscheidung
 
-Nur für Prop Firms mit Zeitlimit von etwa 90 Tagen oder wenn eine Wiederholung der Challenge billig ist. Sonst Propchallenge 91 %.
+Nur für Prop Firms mit Zeitlimit von etwa 90 Tagen oder wenn eine Wiederholung der Challenge billig ist. Sonst Propchallenge 53 %.
