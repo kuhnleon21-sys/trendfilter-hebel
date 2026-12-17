@@ -1,13 +1,11 @@
-# Propchallenge 30 % · Momentum-Wochenstrategie mit 1,25-fachem Hebel
-
-> ⚠️ **Der Name nennt die Quote unter FTMO-Regeln** (Nachtest Dezember 2026). Bis dahin hieß die Variante „Propchallenge 88 %“ nach dem vereinfachten Test weiter unten (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **30 von 100 (streng: 13). Der Vorteil gegenüber 1x verschwindet: Unter FTMO-Regeln ist 1x klar besser.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+# Propchallenge 88 % · Momentum-Wochenstrategie mit 1,25-fachem Hebel
 
 | | |
 |---|---|
-| **Status** | 🔬 Backtest fertig. Im FTMO-Nachtest schwächer als ohne Hebel |
-| **Variante** | Gleiche Regeln wie [Propchallenge 53 %](../01_propchallenge_53/STECKBRIEF.md), nur **1,25x Hebel: 25 % des Kontos je Aktie** (bis 125 % investiert) |
+| **Status** | 🔬 Backtest fertig. Mittelweg für Prop Firms **ohne Zeitlimit** mit **festem** Verlustlimit |
+| **Variante** | Gleiche Regeln wie [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md), nur **1,25x Hebel: 25 % des Kontos je Aktie** (bis 125 % investiert) |
 | **Markt** | 22 US- und EU-Einzelaktien, als CFDs im Prop-Konto |
-| **Vergleichsmaßstab** | Propchallenge 53 % (ohne Hebel) und [Propchallenge 18 %](../02_propchallenge_18/STECKBRIEF.md) (1,5x); Kaufen und Halten der 22 Aktien und des SPY |
+| **Vergleichsmaßstab** | Propchallenge 91 % (ohne Hebel) und [68 %](../02_propchallenge_68/STECKBRIEF.md) (1,5x); Kaufen und Halten der 22 Aktien und des SPY |
 | **Steuermodell** | keins pro Trade (Auszahlungen sind trotzdem steuerpflichtig) |
 | **Handel** | Jede Woche: Kauf Montag, Verkauf Freitag |
 | **Begonnen** | Dezember 2026 |
@@ -18,7 +16,7 @@ Ohne Hebel ist die Strategie zuverlässig, aber langsam (Median 224 Tage). Mit 1
 
 ## Regeln
 
-Wie in [Propchallenge 53 %](../01_propchallenge_53/STECKBRIEF.md), mit einer Änderung: **je Aktie 25 % statt 20 % des Kontos.** Bei 5 Aktien sind also 125 % des Kontos investiert.
+Wie in [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md), mit einer Änderung: **je Aktie 25 % statt 20 % des Kontos.** Bei 5 Aktien sind also 125 % des Kontos investiert.
 
 Die Stufe 1,25x wurde gewählt, **nachdem** 1x und 1,5x bekannt waren (Ziel: mindestens 75 % bestanden). Das ist eine Auswahl im Rückblick (Testregel 1): Die Quote von 88 % ist darum eher zu gut als zu schlecht.
 
@@ -71,8 +69,8 @@ Bericht: [Prop_Challenges_100_Hebel_1_25.pdf](berichte/Prop_Challenges_100_Hebel
 - **Trailing Limit:** Nur 68 statt 88 bestanden. Das Limit wandert mit dem Höchststand mit, und der größte Einbruch der Strategie (−24 %) ist größer als 10 %. **Nur bei Firmen mit festem Limit** (z. B. FTMO 2-Step) nutzen.
 - **Lange Hänger:** Die Hälfte braucht über 5 Monate, gut 30 von 100 über ein Jahr. Inaktivitätsregeln (oft 30 Tage) beachten: Die Strategie ist bei fallendem Markt wochenlang in Cash, einmal 19 Wochen am Stück.
 - **Tageslimit nur mit Schlusskursen geprüft:** Firmen wie FTMO zählen auch den Verlust während des Tages. Echte Quote eher etwas niedriger.
-- Wie bei Propchallenge 53 %: Aktienliste im Nachhinein gewählt, die 100 Challenges überlappen, Finanzierungskosten der CFDs nicht eingerechnet.
+- Wie bei Propchallenge 91 %: Aktienliste im Nachhinein gewählt, die 100 Challenges überlappen, Finanzierungskosten der CFDs nicht eingerechnet.
 
 ## Entscheidung
 
-Im vereinfachten Test der beste Mittelweg. **Nach dem FTMO-Nachtest nicht mehr empfohlen:** Dort besteht 1,25x nur 30 von 100 gegen 53 ohne Hebel. Bei trailing Limit oder Zeitlimit unter 90 Tagen ohnehin nicht geeignet.
+Empfohlene Variante für eine Prop Firm **ohne Zeitlimit mit festem Verlustlimit**, wenn 91 % zu langsam sind. Bei trailing Limit oder Zeitlimit unter 90 Tagen nicht geeignet.

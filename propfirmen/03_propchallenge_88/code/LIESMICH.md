@@ -1,6 +1,6 @@
-# Code von Propchallenge 30 % (1,25x Hebel) – so hängt alles zusammen
+# Code von Propchallenge 88 % (1,25x Hebel) – so hängt alles zusammen
 
-Gleicher Code wie in `../../01_propchallenge_53/code/`, aber in sich vollständig, damit beide Varianten unabhängig bleiben.
+Gleicher Code wie in `../../01_propchallenge_91/code/`, aber in sich vollständig, damit beide Varianten unabhängig bleiben.
 Unterschied: `HEBEL = 1.25` in `schritt2_challenges.py`, dazu Schritt 3 (Vergleich der Hebelstufen). Die Prüfung nach den Testregeln liegt nur in Ordner 01.
 
 ```

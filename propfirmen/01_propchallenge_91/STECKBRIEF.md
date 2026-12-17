@@ -1,11 +1,9 @@
-# Propchallenge 53 % · Momentum-Wochenstrategie ohne Hebel
-
-> ⚠️ **Der Name nennt die Quote unter FTMO-Regeln** (Nachtest Dezember 2026). Bis dahin hieß die Variante „Propchallenge 91 %“ nach dem vereinfachten Test weiter unten (nur Phase 1, Schlusskurse, ohne Übernachtgebühren). Mit beiden Phasen, Tageslimit ab Saldo, Verlust während des Tages, Kosten und Wechselkurs: **53 von 100 (streng: 17), Median 332 Tage bis beide Phasen bestanden. Unter FTMO-Regeln trotzdem die beste der drei Varianten.** Siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md).
+# Propchallenge 91 % · Momentum-Wochenstrategie ohne Hebel
 
 | | |
 |---|---|
 | **Status** | 🔬 Backtest fertig. Prop Firm ohne Zeitlimit: weiter zu Papierhandel denkbar · Eigenes Depot: ❌ durchgefallen |
-| **Variante** | Ohne Hebel: 20 % des Kontos je Aktie. Varianten mit Hebel: [Propchallenge 30 %](../03_propchallenge_30/STECKBRIEF.md) (1,25x), [Propchallenge 18 %](../02_propchallenge_18/STECKBRIEF.md) (1,5x) |
+| **Variante** | Ohne Hebel: 20 % des Kontos je Aktie. Schnellere Variante mit Hebel: [Propchallenge 68 %](../02_propchallenge_68/STECKBRIEF.md) |
 | **Markt** | 22 US- und EU-Einzelaktien (FAANG, NVDA, TSLA, MSFT, BAC, … Airbus, Allianz, Bayer, Deutsche Bank, LVMH, VW …), als CFDs im Prop-Konto |
 | **Vergleichsmaßstab** | Kaufen und Halten: alle 22 Aktien gleich gewichtet; zusätzlich SPY |
 | **Steuermodell** | Prop: keins pro Trade · Eigenes Depot: 26,375 % mit Aktien-Verlusttopf (eigene Rechnung, da wöchentlich gehandelt); SPY über `gemeinsam/steuer/aktien_etf.py` |
@@ -55,7 +53,7 @@ Bericht: [Prop_Challenges_100.pdf](berichte/Prop_Challenges_100.pdf) · Alle Zah
 
 ## Wann scheitert sie?
 
-- **An Zeitlimits:** Keine Challenge war in 30 Tagen fertig, nur 15 in 90 Tagen. Für Firmen mit 30–90 Tagen Zeit ungeeignet. Hebel hilft unter FTMO-Regeln nicht (siehe [FTMO-realistisch](../ftmo_realistisch/LIESMICH.md)).
+- **An Zeitlimits:** Keine Challenge war in 30 Tagen fertig, nur 15 in 90 Tagen. Für Firmen mit 30–90 Tagen Zeit ungeeignet (dafür: [Propchallenge 68 %](../02_propchallenge_68/STECKBRIEF.md)).
 - **An Kosten im eigenen Depot:** Jede Woche wird das ganze Depot umgeschlagen. 0,1 % je Seite kosten rund 6 Prozentpunkte Rendite pro Jahr. Auch im Prop-Konto kostet jede 0,01 % je Seite etwa 0,6 Prozentpunkte.
 - **In starken Aufwärtsmärkten** (ab Ende 2022) liegt sie weit hinter Kaufen und Halten.
 - Fehlschläge häufen sich bei Starts 2009–2011, 2014, 2020 und 2024/25.

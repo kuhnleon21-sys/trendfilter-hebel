@@ -5,11 +5,11 @@ Dieser Nachtest spielt dieselben 100 Starts unter den Regeln von **FTMO 2-Step**
 
 ## Ergebnis (100 Challenges je Zeile, beide Phasen müssen bestanden werden)
 
-| Variante | Alter Test (nur Phase 1) | **FTMO realistisch** | FTMO streng | Median bis Phase 2 bestanden (realistisch) | Letzte 20 Starts (realistisch) |
+| Variante | Vereinfachter Test (nur Phase 1) | **FTMO realistisch** | FTMO streng | Median bis Phase 2 bestanden (realistisch) | Letzte 20 Starts (realistisch) |
 |---|---|---|---|---|---|
-| [Propchallenge 53 %](../01_propchallenge_53/STECKBRIEF.md) · 1x | 91 | **53** | 17 | 332 Tage | 6 von 20 |
-| [Propchallenge 30 %](../03_propchallenge_30/STECKBRIEF.md) · 1,25x | 88 | **30** | 13 | 182 Tage | 4 von 20 |
-| [Propchallenge 18 %](../02_propchallenge_18/STECKBRIEF.md) · 1,5x | 68 | **18** | 6 | 113 Tage | 1 von 20 |
+| [Propchallenge 91 %](../01_propchallenge_91/STECKBRIEF.md) · 1x | 91 | **53** | 17 | 332 Tage | 6 von 20 |
+| [Propchallenge 88 %](../03_propchallenge_88/STECKBRIEF.md) · 1,25x | 88 | **30** | 13 | 182 Tage | 4 von 20 |
+| [Propchallenge 68 %](../02_propchallenge_68/STECKBRIEF.md) · 1,5x | 68 | **18** | 6 | 113 Tage | 1 von 20 |
 
 - **Realistisch:** Spread 0,02 % je Kauf/Verkauf, Übernachtgebühr Zins + 2,5 % p. a., Tagestief zur Hälfte angesetzt, Tageslimit ab Saldo um Mitternacht (Wortlaut der FTMO-FAQ).
 - **Streng:** Spread 0,05 %, Übernachtgebühr Zins + 5 % p. a., alle Aktien gleichzeitig auf Tagestief, Tageslimit ab dem höheren Wert von Saldo und Equity (so beschreiben es manche Ratgeber).
@@ -48,4 +48,4 @@ Jeden Abend schließen und neu eröffnen (5b) setzt das Tageslimit täglich zur�
 
 ## Code
 
-`code/ftmo_test.py` nutzt Kurse und Signale aus [`01_propchallenge_53/code/grundlagen.py`](../01_propchallenge_53/code/grundlagen.py) (für alle drei Varianten gleich) und lädt zusätzlich EUR/USD von Yahoo. Neu rechnen: `code/alles_neu_berechnen.sh`. Alle Zahlen: `code/report/ftmo.json`.
+`code/ftmo_test.py` nutzt Kurse und Signale aus [`01_propchallenge_91/code/grundlagen.py`](../01_propchallenge_91/code/grundlagen.py) (für alle drei Varianten gleich) und lädt zusätzlich EUR/USD von Yahoo. Neu rechnen: `code/alles_neu_berechnen.sh`. Alle Zahlen: `code/report/ftmo.json`.

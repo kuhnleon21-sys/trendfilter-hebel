@@ -1,4 +1,4 @@
-# Code von Propchallenge 53 % (ohne Hebel) – so hängt alles zusammen
+# Code von Propchallenge 91 % (ohne Hebel) – so hängt alles zusammen
 
 ```
 daten_laden.py              Lädt die Kurse der 22 Aktien, SPY und ^IRX von Yahoo (liegen nicht im Repo)

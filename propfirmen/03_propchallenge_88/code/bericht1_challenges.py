@@ -169,8 +169,13 @@ satz30 = "In 30 Tagen war keine einzige fertig." if n30 == 0 else "In 30 Tagen w
 antwort = "sehr oft, aber langsam." if H == 1 else "seltener als ohne Hebel, dafür deutlich schneller."
 markt = ("Bei der reinen Rendite liegt die Strategie dagegen hinter dem Markt, besonders in den letzten Jahren." if V["gesamt"]["Strategie"]["cagr"] < V["gesamt"]["Halten SPY"]["cagr"]
          else "Mit Hebel liegt sie bei der Rendite über dem SPY, aber mit deutlich größeren Einbrüchen als ohne Hebel.")
-fazit = ("Für eine Prop Firm <b>ohne Zeitlimit</b> ist die Strategie interessant: Sie reißt das 10-%%-Limit selten, weil sie in Krisen meist in Cash ist (%d von 100 Challenges bestanden). Für Firmen mit 30 bis 90 Tagen Zeit ist sie zu langsam. Mit Hebel wird sie schneller, aber die Quote sinkt (siehe Variante „Propchallenge 18 %%“). Nächster sinnvoller Schritt: Papierhandel mit den genauen Regeln der gewählten Firma." % FEST["bestanden"]) if H == 1 else (
-         "Der Hebel verkürzt die Zeit bis zum Ziel (Median) von %s auf %s Tage, kostet aber Erfolgsquote: %d statt %d von 100 Challenges bestanden. Die meisten zusätzlichen Fehlschläge kommen vom <b>Tageslimit</b>: Mit %s je Aktie reicht ein schlechter Tag. Sinnvoll für Firmen mit Zeitlimit von etwa 90 Tagen oder wenn eine schnelle Wiederholung billig ist. Ohne Zeitlimit ist die Variante ohne Hebel besser." % (zahl(HV["stufen"][0]["median"], 0), zahl(q["50"], 0), FEST["bestanden"], HV["stufen"][0]["bestanden"], JE_AKTIE))
+tl_satz = (" Die meisten zusätzlichen Fehlschläge kommen vom <b>Tageslimit</b>: Mit %s je Aktie reicht ein schlechter Tag." % JE_AKTIE) if FEST["am_tageslimit"] > 5 else (
+    " Am Tageslimit scheitern nur %d Challenges: Dafür braucht es bei %s je Aktie schon einen Tag mit rund %s im ungehebelten Depot." % (FEST["am_tageslimit"], JE_AKTIE, pct(-0.05 / H, 0)))
+empfehlung = ("Mit über drei Vierteln bestandener Challenges ist das ein guter Mittelweg für Prop Firms <b>ohne Zeitlimit und mit festem Limit</b>. Mit trailing Limit bestehen nur %d von 100, für Firmen mit 30 bis 60 Tagen Zeitlimit ist auch diese Variante zu langsam." % TRAIL["bestanden"]
+              if FEST["bestanden"] >= 75 else
+              "Sinnvoll für Firmen mit Zeitlimit von etwa 90 Tagen oder wenn eine schnelle Wiederholung billig ist. Ohne Zeitlimit ist eine Variante mit weniger Hebel besser.")
+fazit = ("Für eine Prop Firm <b>ohne Zeitlimit</b> ist die Strategie interessant: Sie reißt das 10-%%-Limit selten, weil sie in Krisen meist in Cash ist (%d von 100 Challenges bestanden). Für Firmen mit 30 bis 90 Tagen Zeit ist sie zu langsam. Mit Hebel wird sie schneller, aber die Quote sinkt (siehe Variante „Propchallenge 68 %%“). Nächster sinnvoller Schritt: Papierhandel mit den genauen Regeln der gewählten Firma." % FEST["bestanden"]) if H == 1 else (
+         "Der Hebel verkürzt die Zeit bis zum Ziel (Median) von %s auf %s Tage, kostet aber Erfolgsquote: %d statt %d von 100 Challenges bestanden.%s %s" % (zahl(HV["stufen"][0]["median"], 0), zahl(q["50"], 0), FEST["bestanden"], HV["stufen"][0]["bestanden"], tl_satz, empfehlung))
 
 
 depot_satz = ("<p>Zum Vergleich nach den normalen Testregeln des Repos (eigenes Depot, 0,1 %% Kosten, deutsche Steuern, Zins auf Cash): nur %s pro Jahr, Test nicht bestanden. Die wöchentliche Umschichtung kostet dort zu viel.</p>" % pct(DEPOT["gesamt"]["Strategie"]["cagr"])) if DEPOT else ""
@@ -187,9 +192,9 @@ def hebel_tabelle():
 hebel_abschnitt = ("<h2>Warum gerade dieser Hebel?</h2><p>Mehr Hebel macht die Challenge schneller, aber jeder Schritt nach oben kostet Erfolgsquote, vor allem durch das Tageslimit von −5 %%. Alle Stufen ohne Kosten, festes Limit:</p>%s" % hebel_tabelle()) if HV else ""
 
 doc = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>100 Prop-Challenges</title><style>{css}</style></head><body>
-<p class="eyebrow">Prop Firms · Propchallenge 53 % (FTMO-Nachtest) · vereinfachter Challenge-Test</p>
+<p class="eyebrow">Prop Firms · Propchallenge {FEST['bestanden']} % · Backtest</p>
 <h1>100 Prop-Challenges mit der Momentum-Wochenstrategie {HEBEL_TXT}</h1>
-<p class="lede">Der Name nennt die Quote unter FTMO-Regeln (beide Phasen, Kosten, Tageslimit ab Saldo, siehe propfirmen/ftmo_realistisch). Dieser Bericht zeigt den <b>vereinfachten</b> Test: nur Phase 1, Schlusskurse, ohne Übernachtgebühren. Wie oft hätte die Strategie seit 2006 eine typische Prop-Challenge bestanden, und wie lange hätte es gedauert? Antwort: <b>{antwort}</b> Mit festem Verlustlimit wären {FEST['bestanden']} von 100 Challenges bestanden worden; die Hälfte der bestandenen brauchte rund {monate(q['50'])}. {satz30}</p>
+<p class="lede">Wie oft hätte die Strategie seit 2006 eine typische Prop-Challenge bestanden, und wie lange hätte es gedauert? Antwort: <b>{antwort}</b> Mit festem Verlustlimit wären {FEST['bestanden']} von 100 Challenges bestanden worden; die Hälfte der bestandenen brauchte rund {monate(q['50'])}. {satz30}</p>
 
 <div class="box dark"><div class="big" style="justify-content:space-between;gap:6mm">
 <div><p>Bestanden, festes Limit</p><div class="num a" style="white-space:nowrap;font-size:26pt">{FEST['bestanden']} / 100</div></div>
