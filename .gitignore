@@ -6,3 +6,6 @@ verworfen/**/data/
 verworfen/vwap/qqq_*.json
 # Kursdaten von Yahoo werden nicht weitergegeben, sondern mit gemeinsam/daten/lade_kursdaten.py geladen
 gemeinsam/daten/**/*.json
+
+# Prop-Firm-Berichte: HTML wird aus dem Code gebaut
+propfirmen/*/code/report/*.html
