@@ -9,6 +9,7 @@ Jede Variante hat einen eigenen, in sich vollständigen Ordner (`STECKBRIEF.md`,
 | Ordner | Strategie | Bestanden (fest / trailing) | Median bis +10 % | In 90 Tagen bestanden | Größter Einbruch | Wofür |
 |---|---|---|---|---|---|---|
 | [Propchallenge 91 %](01_propchallenge_91/STECKBRIEF.md) | Momentum-Wochenstrategie, ohne Hebel | 91 / 81 | 224 Tage | 15 | −19 % | Prop Firm **ohne Zeitlimit** |
+| [Propchallenge 88 %](03_propchallenge_88/STECKBRIEF.md) | dieselbe, 1,25x Hebel | 88 / 68 | 152 Tage | 24 | −24 % | Prop Firm **ohne Zeitlimit, festes Limit**, schneller als 91 % |
 | [Propchallenge 68 %](02_propchallenge_68/STECKBRIEF.md) | dieselbe, 1,5x Hebel | 68 / 60 | 96 Tage | 33 | −28 % | Prop Firm mit Zeitlimit um 90 Tage |
 
 ## Testregeln: was gilt, was ist angepasst

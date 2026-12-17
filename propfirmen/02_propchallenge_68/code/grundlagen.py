@@ -1,4 +1,4 @@
-"""Grundlagen der Prop-Varianten (Propchallenge 91 % / 68 %): Kursdaten, Signale der Strategie und die Tag-für-Tag-Simulation.
+"""Grundlagen der Prop-Varianten (Propchallenge 91 % / 68 % / 88 %): Kursdaten, Signale der Strategie und die Tag-für-Tag-Simulation.
 
 Die Strategie stammt aus einer ersten Version als Jupyter-Notebook. Die Signale sind hier genau
 nachgebaut, nur die Simulation folgt den Testregeln des Repos (TESTREGELN.md):
