@@ -3,6 +3,8 @@
 Diese Regeln gelten für **jede** Strategie in diesem Repo. Sie sorgen dafür, dass Ergebnisse vergleichbar sind
 und man sich nicht selbst etwas vormacht.
 
+Den ganzen Weg von der Idee bis zum laufenden Bot (Monte-Carlo, Papierhandel, Stopp-Regeln) beschreibt der [Bot-Leitfaden](BOT_LEITFADEN.md).
+
 ## 1. Die Grundregeln
 
 | # | Regel | Warum |

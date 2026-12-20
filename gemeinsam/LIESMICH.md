@@ -12,6 +12,7 @@ Damit jede Strategie mit denselben Daten, Steuern und demselben Berichtsstil ger
 | `bericht/stil.css` | Gemeinsames Aussehen der PDF-Berichte |
 | `bericht/render_pdf.js` | Wandelt einen HTML-Bericht in ein PDF um: `node render_pdf.js bericht.html bericht.pdf` |
 | `vorlage_steckbrief.md` | Vorlage für den Steckbrief einer neuen Strategie |
+| `vorlage_bot_checkliste.md` | Checkliste zum Abhaken für jeden neuen Bot (gehört zum [Bot-Leitfaden](../BOT_LEITFADEN.md)) |
 
 ## Steuer je Markt (Stand 2026, vereinfacht, vor Nutzung prüfen)
 

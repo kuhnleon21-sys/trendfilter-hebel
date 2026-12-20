@@ -6,6 +6,7 @@ Meine Suche nach Strategien, die nach Kosten und deutschen Steuern **mehr bringe
 
 | Was suchst du? | Hier klicken |
 |---|---|
+| 🧭 **Bot-Leitfaden: Grundgerüst für jeden neuen Bot** (9 Schritte von der Idee bis live, Pflicht und Spielraum) | [BOT_LEITFADEN.md](BOT_LEITFADEN.md) · [Checkliste zum Kopieren](gemeinsam/vorlage_bot_checkliste.md) |
 | 📏 **Testregeln** (wie getestet wird, wann ein Test bestanden ist) | [TESTREGELN.md](TESTREGELN.md) |
 | 📊 **Strategie 01: Trendfilter mit Hebel** (Regeln, Ergebnisse) | [Steckbrief](strategien/01_trendfilter_hebel/STECKBRIEF.md) |
 | 📄 Bericht 1: Analyse 2x/3x/4x (vor Steuern) | [PDF](strategien/01_trendfilter_hebel/berichte/Trendfilter_Hebel_Analyse.pdf) |
@@ -47,6 +48,6 @@ im selben Markt · letzte Jahre getrennt testen · Crashs einzeln anschauen · S
 | `propfirmen/` | Strategien für Prop-Firm-Konten, gleicher Aufbau; dort auch, welche Testregeln im Prop-Fall angepasst sind |
 | `verworfen/` | Getestete Ideen, die nicht funktioniert haben |
 
-**Neue Strategie:** Ordner `strategien/NN_name/` anlegen, Steckbrief aus der Vorlage, Zeile oben eintragen.
+**Neuer Bot:** dem [Bot-Leitfaden](BOT_LEITFADEN.md) folgen: Ordner `strategien/NN_name/` anlegen, Checkliste und Steckbrief aus `gemeinsam/` kopieren, Zeile oben eintragen.
 
 Keine Anlage- oder Steuerberatung. Backtests zeigen die Vergangenheit, nicht die Zukunft.
